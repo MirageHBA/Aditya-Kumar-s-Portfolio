@@ -1,0 +1,3158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aditya Kumar's - Portfolio</title>
+  <link rel="icon" href="https://i.ibb.co/39LxYDzF/20251210-1248-Cartoon-Beach-Selfie-remix-01kc3hwpahfj6b48232by3tmqg.png" />
+  <style>
+    :root {
+      --paper: #f1ede4;
+      --paper-card: #f8f5ee;
+      --cyan: #00dbff;
+      --cyan-light: #66eaff;
+      --cyan-deep: #0095b3;
+      --cyan-dark: #006a80;
+      --ink: #1a1817;
+      --ink-soft: #5c5752;
+      --paper-grain-url: none;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: "Georgia", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-script: "Brush Script MT", "Segoe Print", "Bradley Hand", cursive;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      overflow-x: clip;
+      scroll-behavior: auto;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      overflow-x: clip;
+      line-height: 1.5;
+    }
+
+    /* Fine-Tooth Cotton-Rag Cardstock Speckle Overlay */
+    .paper-speckle-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9500;
+      mix-blend-mode: multiply;
+      opacity: 0.05;
+      background-image: var(--paper-grain-url);
+      background-repeat: repeat;
+      background-size: 240px 240px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #1a1817; }
+    ::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 99px; }
+
+    /* =========================================================================
+       MINIMAL TOP NAVIGATION BAR
+       ========================================================================= */
+    .top-fixed-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 6000;
+      padding: 18px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .header-left-spacer { width: 90px; }
+    @media (max-width: 768px) {
+      .header-left-spacer { display: none; }
+    }
+
+    .header-center-sig {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      pointer-events: auto;
+    }
+
+    .header-hairline {
+      height: 1px;
+      width: clamp(44px, 11vw, 150px);
+      background: rgba(26, 24, 23, 0.25);
+      transition: background-color 0.35s ease;
+    }
+
+    .header-signature-link {
+      font-family: var(--font-script);
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: color 0.35s ease;
+    }
+
+    .header-right-pills {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 90px;
+      pointer-events: auto;
+    }
+
+    .nav-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(26, 24, 23, 0.25);
+      background: rgba(248, 245, 238, 0.88);
+      backdrop-filter: blur(8px);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .nav-pill-btn:hover {
+      transform: translateY(-1px);
+      background: #ffffff;
+    }
+
+    .menu-popover {
+      position: fixed;
+      top: 58px;
+      right: 24px;
+      width: 260px;
+      background: var(--paper-card);
+      border: 1.5px solid rgba(26, 24, 23, 0.16);
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+      z-index: 6005;
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .menu-popover.open { display: flex; }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 11px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .menu-item:hover {
+      background: var(--cyan);
+      color: #1a1817;
+    }
+
+    /* Toast Notification */
+    .toast-pill {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9600;
+      background: #1a1817;
+      color: var(--paper);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(0, 219, 255, 0.35);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .toast-pill.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       1. SCROLL-DRIVEN 7-PERSONA HERO (850vh STICKY STAGE)
+       ========================================================================= */
+    #hero-runway {
+      position: relative;
+      width: 100%;
+      height: 850vh;
+    }
+
+    #hero-sticky {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--paper);
+      transition: background-color 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes dotHaloPulse {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 0 0 4px rgba(0, 219, 255, 0.28), 0 0 0 11px rgba(0, 219, 255, 0.1);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.12);
+        box-shadow: 0 0 0 7px rgba(0, 219, 255, 0.36), 0 0 0 18px rgba(0, 219, 255, 0);
+      }
+    }
+
+    .tracing-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--cyan);
+      z-index: 46;
+      pointer-events: auto;
+      cursor: pointer;
+      animation: dotHaloPulse 2s infinite ease-in-out;
+      will-change: left, top, opacity, transform;
+    }
+
+    /* Opening Oval Portrait + Cursive "Aditya" Stage */
+    #aditya-write-stage {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+      width: min(88vw, 520px);
+      z-index: 44;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      will-change: opacity, transform;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    #aditya-write-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 22vh;
+      overflow: visible;
+      filter: drop-shadow(0 0 8px rgba(0, 219, 255, 0.45));
+    }
+
+    .aditya-cursive-stroke {
+      fill: none;
+      stroke: var(--cyan);
+      stroke-width: 12;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .aditya-write-hint {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      opacity: 0.72;
+    }
+
+    /* Center Bubble-Perforated Display Wordmark */
+    #hero-center-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 20;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: clamp(56px, 8vh, 84px) 20px clamp(160px, 22vh, 220px);
+      user-select: none;
+    }
+
+    .hero-composition {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #persona-handwritten-tag {
+      align-self: flex-start;
+      margin-left: clamp(5%, 12vw, 15%);
+      margin-bottom: -8px;
+      font-family: var(--font-script);
+      font-size: clamp(20px, 2.2vw, 27px);
+      color: var(--ink-soft);
+      opacity: 0;
+      z-index: 28;
+      transition: color 0.36s ease;
+    }
+
+    #inkblot-reveal-mask {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      clip-path: inset(0 100% 0 0);
+      will-change: clip-path;
+      position: relative;
+      z-index: 22;
+    }
+
+    /* Lower-Anchored Mascot Image */
+    #mascot-sticker-holder {
+      position: absolute;
+      bottom: clamp(48px, 6vh, 84px);
+      left: 50%;
+      transform: translateX(-50%) translateY(44px) scale(0.15);
+      width: clamp(320px, 42vw, 520px);
+      z-index: 30;
+      opacity: 0;
+      pointer-events: none;
+      filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.28));
+      will-change: transform, opacity;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .mascot-sticker-img {
+      width: 100%;
+      max-height: clamp(340px, 48vh, 520px);
+      object-fit: contain;
+      object-position: bottom center;
+      display: block;
+      margin: 0 auto;
+      user-select: none;
+      -webkit-user-drag: none;
+      transition: filter 0.3s ease, mix-blend-mode 0.3s ease;
+    }
+
+    .mascot-sticker-img.on-cream { mix-blend-mode: multiply; }
+    .mascot-sticker-img.on-cyan {
+      mix-blend-mode: normal;
+      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.28));
+    }
+
+    @media (max-width: 640px) {
+      #mascot-sticker-holder {
+        width: clamp(280px, 84vw, 390px);
+        bottom: clamp(46px, 5.5vh, 72px);
+      }
+      .mascot-sticker-img {
+        max-height: clamp(300px, 42vh, 410px);
+      }
+    }
+
+    /* Lower Smooth Wave Horizon + 4-Item Footer Bar */
+    #torn-horizon-wrap {
+      position: relative;
+      z-index: 32;
+      width: 100%;
+      transform: translateY(105%);
+      will-change: transform;
+    }
+
+    .torn-horizon-svg {
+      display: block;
+      width: 100%;
+      height: clamp(58px, 7.5vw, 88px);
+      filter: drop-shadow(0 -8px 16px rgba(26, 24, 23, 0.12));
+    }
+
+    .paper-deckle-fiber {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.85);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    #torn-footer-strip {
+      width: 100%;
+      background-color: var(--cyan);
+      color: var(--ink);
+      padding: 10px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.36s ease, color 0.36s ease;
+    }
+
+    .footer-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 22px;
+      font-family: var(--font-mono);
+      font-size: clamp(10.5px, 1.15vw, 12.5px);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .scroll-cue-micro {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.72;
+    }
+
+    /* =========================================================================
+       2. HORIZONTAL JOURNEY TIMELINE (550vh STICKY STAGE)
+       ========================================================================= */
+    #journey-runway {
+      position: relative;
+      width: 100%;
+      height: 550vh;
+      margin-top: -78px;
+      background-color: transparent;
+      color: var(--ink);
+      z-index: 40;
+    }
+
+    .journey-torn-top-lip {
+      width: 100%;
+      height: 78px;
+      display: block;
+      flex-shrink: 0;
+      pointer-events: none;
+      filter: drop-shadow(0 -8px 16px rgba(26, 24, 23, 0.14));
+    }
+
+    #journey-sticky {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 64px 0 18px;
+      background-color: var(--cyan);
+    }
+
+    .journey-top-bar {
+      padding: 0 clamp(18px, 4vw, 52px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .journey-viewport-window {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    #journey-horizontal-track {
+      display: flex;
+      align-items: center;
+      gap: 64px;
+      padding: 0 clamp(18px, 4vw, 52px);
+      will-change: transform;
+    }
+
+    .milestone-card {
+      flex-shrink: 0;
+      width: clamp(290px, 29vw, 365px);
+      position: relative;
+    }
+
+    .ms-cursive-note {
+      font-family: var(--font-script);
+      font-size: 20px;
+      color: rgba(26, 24, 23, 0.85);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ms-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .ms-index-pill {
+      background: #1a1817;
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .ms-year-label {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .ms-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.78;
+      margin-bottom: 4px;
+    }
+
+    .ms-heading {
+      font-size: clamp(20px, 2vw, 25px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0 0 8px;
+      color: #1a1817;
+    }
+
+    .ms-body {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: rgba(26, 24, 23, 0.88);
+      margin: 0;
+    }
+
+    .journey-bottom-scrubber {
+      padding: 12px clamp(18px, 4vw, 52px) 0;
+      border-top: 1px solid rgba(26, 24, 23, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .year-pill-btn {
+      flex-shrink: 0;
+      border: none;
+      background: transparent;
+      color: rgba(26, 24, 23, 0.72);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .year-pill-btn.active {
+      background: #1a1817;
+      color: var(--cyan);
+    }
+
+    /* =========================================================================
+       FLOATING CREAM PAPER CARDS ON CYAN CANVAS (SECTIONS 3 & 4)
+       ========================================================================= */
+    .cyan-canvas-band {
+      width: 100%;
+      background-color: var(--cyan);
+      padding: clamp(26px, 4.5vw, 56px) clamp(16px, 4vw, 40px);
+    }
+
+    .cream-floating-card {
+      max-width: 1140px;
+      margin: 0 auto;
+      background-color: var(--paper);
+      color: var(--ink);
+      border-radius: 26px;
+      padding: clamp(24px, 4vw, 46px);
+      box-shadow: 0 28px 60px rgba(0, 30, 38, 0.22);
+      border: 1px solid rgba(26, 24, 23, 0.12);
+    }
+
+    .card-top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(26, 24, 23, 0.1);
+    }
+
+    .card-script-kicker {
+      font-family: var(--font-script);
+      font-size: 24px;
+      color: var(--ink-soft);
+      margin: 0 0 2px;
+    }
+
+    .card-status-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(26, 24, 23, 0.07);
+      color: var(--ink-soft);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    /* =========================================================================
+       CARD 1: INTERACTIVE 3D GAME ARCHIVE
+       ========================================================================= */
+    .archive-scroll-area {
+      margin-top: 28px;
+      overflow-x: auto;
+      padding-top: 22px;
+      perspective: 1300px;
+    }
+
+    .archive-files-row {
+      min-width: 680px;
+      height: 274px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 14px;
+    }
+
+    .archive-file-3d {
+      position: relative;
+      flex-shrink: 0;
+      border-radius: 6px 6px 0 0;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1), margin 0.32s ease, transform 0.25s ease;
+      box-shadow: 2px 0 7px rgba(0, 0, 0, 0.22);
+    }
+
+    .archive-file-3d::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 0;
+      width: 65%;
+      max-width: 56px;
+      height: 12px;
+      background: inherit;
+      border-radius: 6px 6px 0 0;
+      box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    .archive-file-3d:not(.flipped):hover { transform: translateY(-6px); }
+
+    .archive-file-3d.flipped {
+      width: 176px !important;
+      margin: 0 10px;
+      z-index: 25;
+    }
+
+    .file-spine-view {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 3px;
+      transition: opacity 0.22s ease;
+    }
+    .archive-file-3d.flipped .file-spine-view {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .file-cover-view {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px 10px 10px 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transform-origin: left center;
+      transform: rotateY(-78deg);
+      transition: opacity 0.28s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 14px 16px 28px rgba(0, 0, 0, 0.34), inset 3px 0 6px rgba(255, 255, 255, 0.32);
+    }
+    .archive-file-3d.flipped .file-cover-view {
+      opacity: 1;
+      pointer-events: auto;
+      transform: rotateY(0deg);
+    }
+
+    .file-cover-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      z-index: 1;
+    }
+
+    .file-cover-overlay {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .file-cover-view.has-image .file-cover-overlay {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.04) 45%, rgba(0, 0, 0, 0.78) 100%);
+      color: #ffffff;
+    }
+    .file-cover-view.has-image .file-cover-text-fallback { opacity: 0; }
+
+    .file-launch-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(4px);
+      border: 1px solid currentColor;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .archive-file-3d.flipped:hover .file-launch-badge {
+      background: rgba(0, 0, 0, 0.45);
+      transform: scale(1.03);
+    }
+
+    .archive-cabinet-ledge {
+      min-width: 680px;
+      height: 16px;
+      border-radius: 0 0 12px 12px;
+      background: linear-gradient(180deg, #e7e2d8 0%, #cfc8ba 55%, #b5ada0 100%);
+      box-shadow: 0 12px 22px rgba(0, 0, 0, 0.16);
+    }
+
+    /* =========================================================================
+       CARD 2: TOP-DOWN TURNTABLE & 15 CDs
+       ========================================================================= */
+    .turntable-layout {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .turntable-layout { grid-template-columns: 1.05fr 1fr; }
+    }
+
+    .technics-deck {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      margin: 0 auto;
+      aspect-ratio: 1.18 / 1;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #33e2ff 0%, #0095b3 100%);
+      padding: 18px;
+      box-shadow: 0 22px 38px rgba(0, 0, 0, 0.25), inset 0 2px 2px rgba(255, 255, 255, 0.55);
+      border: 1.5px solid rgba(26, 24, 23, 0.24);
+      user-select: none;
+    }
+
+    .platter-ring {
+      position: relative;
+      width: 68%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: #171514;
+      padding: 8px;
+      box-shadow: inset 0 0 14px #000, 0 8px 16px rgba(0, 0, 0, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .strobe-dots-ring {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 3px dashed rgba(255, 255, 255, 0.55);
+    }
+
+    @keyframes vinylRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-disc {
+      width: 93%;
+      height: 93%;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle at center, #131211 0px, #131211 2px, #262321 3px, #131211 4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: vinylRotate 2.3s linear infinite;
+      animation-play-state: paused;
+    }
+    .vinyl-disc.spinning { animation-play-state: running; }
+
+    .vinyl-picture-label {
+      width: 44%;
+      height: 44%;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid #1a1817;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #1a1817;
+      padding: 4px;
+    }
+
+    .s-tonearm {
+      transform-origin: 84px 34px;
+      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .s-tonearm.playing { transform: rotate(24deg); }
+
+    .cd-rack-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .cd-disc-card {
+      border: 1px solid rgba(26, 24, 23, 0.14);
+      background: #f5f2eb;
+      border-radius: 12px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .cd-disc-card:hover { transform: translateY(-2px); }
+    .cd-disc-card.selected {
+      border: 2px solid var(--cyan-deep);
+      background: #ffffff;
+    }
+
+    /* =========================================================================
+       5. 10-CHAPTER INTERACTIVE 3D FLIPBOOK
+       ========================================================================= */
+    .flipbook-band {
+      width: 100%;
+      background-color: var(--cyan);
+      padding: clamp(40px, 6vw, 80px) 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hardcover-shell {
+      position: relative;
+      width: 100%;
+      max-width: 920px;
+      background: #e5dfd3;
+      border-radius: 22px;
+      padding: clamp(10px, 1.8vw, 18px);
+      box-shadow: 0 34px 68px rgba(0, 28, 36, 0.35), -5px 0 0 #d6cfc2, 5px 0 0 #d6cfc2;
+      border: 1.5px solid rgba(26, 24, 23, 0.24);
+      perspective: 2200px;
+    }
+
+    .open-book-spread {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      background: #faf8f3;
+      border-radius: 14px;
+      min-height: 460px;
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+    @media (min-width: 768px) {
+      .open-book-spread { grid-template-columns: 1fr 1fr; }
+    }
+
+    .center-spine-shadow { display: none; }
+    @media (min-width: 768px) {
+      .center-spine-shadow {
+        display: block;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 44px;
+        transform: translateX(-50%);
+        pointer-events: none;
+        z-index: 15;
+        background: linear-gradient(90deg, transparent 0%, rgba(26, 24, 23, 0.06) 35%, rgba(26, 24, 23, 0.2) 50%, rgba(26, 24, 23, 0.06) 65%, transparent 100%);
+      }
+    }
+
+    .flipbook-leaf {
+      padding: clamp(24px, 3.5vw, 42px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transform-origin: left center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+    }
+    .flipbook-leaf:hover { background: rgba(26, 24, 23, 0.025); }
+    .flipbook-leaf.turning { transform: rotateY(-180deg); }
+
+    .flipbook-leaf-left {
+      border-bottom: 1px solid rgba(26, 24, 23, 0.12);
+    }
+    @media (min-width: 768px) {
+      .flipbook-leaf-left {
+        border-bottom: none;
+        border-right: 1px solid rgba(26, 24, 23, 0.12);
+      }
+    }
+
+    /* =========================================================================
+       6. TRUE VOLUMETRIC 3D HANDHELD PAGER MODEL ("Get in touch")
+       ========================================================================= */
+    .pager-contact-band {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--cyan);
+      padding: 44px 16px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .pager-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      z-index: 20;
+    }
+
+    .pager-micro-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(26, 24, 23, 0.25);
+      background: rgba(248, 245, 238, 0.9);
+      color: #1a1817;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 30, 38, 0.15);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .pager-micro-pill:hover {
+      transform: translateY(-1px);
+      background: #ffffff;
+    }
+
+    /* 3D Orbit Stage */
+    .pager-3d-arena {
+      --pager-w: 340px;
+      --pager-h: 416px;
+      --pager-d: 56px;
+      perspective: 1400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 26px 0 0;
+      width: 100%;
+      max-width: 560px;
+      cursor: grab;
+      touch-action: none;
+    }
+    .pager-3d-arena:active {
+      cursor: grabbing;
+    }
+    @media (max-width: 420px) {
+      .pager-3d-arena {
+        --pager-w: 298px;
+        --pager-h: 396px;
+        --pager-d: 48px;
+      }
+    }
+
+    .pager-shadow-floor {
+      width: 240px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 36, 46, 0.48) 0%, transparent 72%);
+      margin-top: 18px;
+      filter: blur(4px);
+      pointer-events: none;
+      transition: transform 0.18s ease-out;
+    }
+
+    .pager-box-stage {
+      width: var(--pager-w);
+      height: var(--pager-h);
+      position: relative;
+      transform-style: preserve-3d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* The True 6-Face Volumetric 3D Chassis */
+    .handheld-pager-3d {
+      position: relative;
+      width: var(--pager-w);
+      height: var(--pager-h);
+      transform-style: preserve-3d;
+      transform: rotateX(6deg) rotateY(-18deg);
+      will-change: transform;
+      user-select: none;
+    }
+
+    .pager-face {
+      position: absolute;
+      box-sizing: border-box;
+      backface-visibility: visible;
+    }
+
+    /* Solid Inner Core Slices (fill rounded corners & edge gaps from any angle) */
+    .pager-core-slice {
+      position: absolute;
+      width: calc(var(--pager-w) - 2px);
+      height: calc(var(--pager-h) - 2px);
+      left: 1px;
+      top: 1px;
+      border-radius: 33px;
+      background: linear-gradient(145deg, #009bb8 0%, #00758c 55%, #005b6e 100%);
+      border: 1px solid rgba(0, 58, 70, 0.35);
+      pointer-events: none;
+    }
+
+    /* FRONT FACE */
+    .pager-face-front {
+      width: var(--pager-w);
+      height: var(--pager-h);
+      left: 0;
+      top: 0;
+      border-radius: 34px;
+      padding: 20px 20px 22px;
+      background: linear-gradient(145deg, #3de5ff 0%, #00dbff 46%, #0095b3 100%);
+      transform: translateZ(calc(var(--pager-d) / 2));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid rgba(255, 255, 255, 0.42);
+      box-shadow:
+        inset 0 2px 6px rgba(255, 255, 255, 0.65),
+        inset 0 -5px 12px rgba(0, 72, 88, 0.48);
+    }
+
+    /* BACK FACE (Detailed Matte Shell + Embossed Specs + Battery Cover) */
+    .pager-face-back {
+      width: var(--pager-w);
+      height: var(--pager-h);
+      left: 0;
+      top: 0;
+      border-radius: 34px;
+      padding: 24px 22px;
+      background: linear-gradient(155deg, #00a8c7 0%, #007d96 60%, #005d70 100%);
+      transform: rotateY(180deg) translateZ(calc(var(--pager-d) / 2));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid rgba(0, 50, 62, 0.45);
+      box-shadow: inset 0 0 26px rgba(0, 35, 45, 0.45);
+      color: rgba(241, 237, 228, 0.92);
+    }
+
+    .pager-corner-screw {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #52525b, #18181b);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
+    }
+
+    .pager-battery-door {
+      border-radius: 18px;
+      background: linear-gradient(170deg, rgba(0, 108, 130, 0.72), rgba(0, 74, 90, 0.85));
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      padding: 16px;
+      box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* LEFT & RIGHT CHAMFERED SIDE RAILS */
+    .pager-face-right {
+      width: var(--pager-d);
+      height: calc(var(--pager-h) - 52px);
+      left: calc(50% - var(--pager-d) / 2);
+      top: 26px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #0095b3 0%, #006e85 45%, #00b8d9 100%);
+      transform: rotateY(90deg) translateZ(calc(var(--pager-w) / 2));
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      border-bottom: 1px solid rgba(0, 45, 55, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .pager-face-left {
+      width: var(--pager-d);
+      height: calc(var(--pager-h) - 52px);
+      left: calc(50% - var(--pager-d) / 2);
+      top: 26px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #00b8d9 0%, #006e85 55%, #0095b3 100%);
+      transform: rotateY(-90deg) translateZ(calc(var(--pager-w) / 2));
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      border-bottom: 1px solid rgba(0, 45, 55, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .side-hw-btn {
+      width: 14px;
+      height: 46px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #2d2927, #110f0e);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .side-grip-ridge {
+      width: 24px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(0, 40, 50, 0.55);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    /* TOP & BOTTOM EDGES */
+    .pager-face-top {
+      width: calc(var(--pager-w) - 52px);
+      height: var(--pager-d);
+      left: 26px;
+      top: calc(50% - var(--pager-d) / 2);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #5cebff 0%, #00a8c7 55%, #007d96 100%);
+      transform: rotateX(90deg) translateZ(calc(var(--pager-h) / 2));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .pager-face-bottom {
+      width: calc(var(--pager-w) - 56px);
+      height: var(--pager-d);
+      left: 28px;
+      top: calc(50% - var(--pager-d) / 2);
+      border-radius: 10px;
+      background: linear-gradient(180deg, #005b6e 0%, #007d96 65%, #004e5e 100%);
+      transform: rotateX(-90deg) translateZ(calc(var(--pager-h) / 2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      border: 1px solid rgba(0, 35, 45, 0.5);
+    }
+
+    /* 3D-Attached USB-C Connector Plug (moves in exact 3D lockstep with console) */
+    .usbc-plug-3d {
+      position: absolute;
+      left: 50%;
+      top: calc(50% + var(--pager-h) / 2);
+      width: 44px;
+      height: 54px;
+      transform-style: preserve-3d;
+      transform: translateX(-50%) translateY(42px) translateZ(0px);
+      transition: transform 0.58s cubic-bezier(0.34, 1.45, 0.64, 1);
+      cursor: pointer;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .usbc-plug-3d.plugged {
+      transform: translateX(-50%) translateY(-4px) translateZ(0px);
+    }
+    .usbc-metal-tip {
+      width: 28px;
+      height: 14px;
+      border-radius: 3px 3px 0 0;
+      background: linear-gradient(90deg, #a8a29e, #f5f5f4, #78716c);
+      border: 1px solid #44403c;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7);
+    }
+    .usbc-boot-shell {
+      width: 42px;
+      height: 30px;
+      border-radius: 5px 5px 7px 7px;
+      background: linear-gradient(180deg, #66eaff 0%, #0095b3 100%);
+      border: 1.5px solid rgba(26, 24, 23, 0.38);
+      box-shadow: 0 6px 14px rgba(0, 30, 38, 0.38), inset 0 1px 2px rgba(255, 255, 255, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .usbc-strain-relief {
+      width: 18px;
+      height: 12px;
+      border-radius: 0 0 6px 6px;
+      background: #1a1817;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      position: relative;
+    }
+    #cablePortAnchor {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 2px;
+      height: 2px;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    /* Live Dynamic Braided SVG Cord Overlay */
+    #dynamicCableSvg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 6;
+      overflow: visible;
+    }
+
+    .pager-antenna-stub {
+      position: absolute;
+      top: -16px;
+      left: 38px;
+      width: 24px;
+      height: 18px;
+      border-radius: 8px 8px 2px 2px;
+      background: linear-gradient(90deg, #1a1817, #383330, #12100f);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transform: translateZ(0);
+    }
+
+    .pager-glare-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: 34px;
+      pointer-events: none;
+      background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.32), transparent 60%);
+    }
+
+    .oled-bezel-frame {
+      background: linear-gradient(165deg, #272422 0%, #12100f 100%);
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: inset 0 5px 14px rgba(0, 0, 0, 0.9), 0 2px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .oled-screen-glass {
+      position: relative;
+      width: 100%;
+      height: 192px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 28% 22%, #292422 0%, #110f0e 100%);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--paper);
+      overflow: hidden;
+    }
+
+    .oled-screen-glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 38%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .tactile-key-3d {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(180deg, #2f2b29 0%, #161413 100%);
+      color: #f1ede4;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #0a0908, 0 7px 12px rgba(0, 0, 0, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.28);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .tactile-key-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #0a0908, 0 3px 6px rgba(0, 0, 0, 0.42);
+    }
+
+    .jog-wheel-3d {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: none;
+      background: radial-gradient(circle at 35% 35%, #34302e, #131110);
+      box-shadow: 0 6px 0 #090807, 0 12px 20px rgba(0, 0, 0, 0.48), inset 0 1.5px 2px rgba(255, 255, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cable-toggle-pill {
+      background: var(--paper-card);
+      color: var(--ink);
+      border: 1.5px solid rgba(26, 24, 23, 0.22);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 30, 38, 0.16);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .cable-toggle-pill:hover {
+      transform: translateY(-1px);
+      background: #ffffff;
+    }
+    .cable-toggle-pill.is-plugged {
+      background: #1a1817;
+      color: var(--cyan);
+      border-color: #1a1817;
+    }
+
+    @keyframes loadingBarFill {
+      0% { width: 12%; }
+      60% { width: 78%; }
+      100% { width: 100%; }
+    }
+    .loading-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00dbff, #66eaff);
+      border-radius: 99px;
+      animation: loadingBarFill 0.85s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+  <!-- Fine-Tooth Cardstock Speckle Overlay -->
+  <div class="paper-speckle-overlay" aria-hidden="true"></div>
+
+  <!-- Minimal Top Navigation Bar -->
+  <header id="topFixedHeader" class="top-fixed-header">
+    <div class="header-left-spacer"></div>
+    <div class="header-center-sig">
+      <div id="hairlineLeft" class="header-hairline"></div>
+      <a href="#hero-runway" id="headerSignatureLink" class="header-signature-link">Aditya Kumar</a>
+      <div id="hairlineRight" class="header-hairline"></div>
+    </div>
+    <div class="header-right-pills">
+      <button id="menuOpenBtn" class="nav-pill-btn" aria-expanded="false">+ MENU</button>
+    </div>
+  </header>
+
+  <!-- Dropdown Menu Popover -->
+  <div id="menuPopover" class="menu-popover" role="menu">
+    <a href="#hero-runway" class="menu-item"><span>01. Intro &amp; 7 Personas</span><span>↗</span></a>
+    <a href="#journey-runway" class="menu-item"><span>02. The Journey So Far</span><span>↗</span></a>
+    <a href="#games-archive-section" class="menu-item"><span>03. My Projects</span><span>↗</span></a>
+    <a href="#soundtrack-section" class="menu-item"><span>04. My Soundtrack</span><span>↗</span></a>
+    <a href="#flipbook-section" class="menu-item"><span>05. My Life</span><span>↗</span></a>
+    <a href="#contact-section" class="menu-item"><span>06. Get In Touch</span><span>↗</span></a>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toastPill" class="toast-pill" role="status">Copied!</div>
+
+  <!-- =========================================================================
+       SECTION 1: SCROLL-DRIVEN 7-PERSONA HERO (850vh STICKY STAGE)
+       ========================================================================= -->
+  <section id="hero-runway" aria-label="Interactive Hero">
+    <div id="hero-sticky">
+      <div id="dotSign" class="tracing-dot" title="Click to replay signature"></div>
+
+      <div id="aditya-write-stage" aria-hidden="true">
+        <svg id="adityaPortraitSvg" viewBox="80 490 440 150" preserveAspectRatio="xMidYMid meet">
+          <path id="adityaSignature" class="aditya-cursive-stroke"
+            d="M 118 594
+               C 132 560, 158 518, 178 514
+               C 186 512, 184 548, 178 594
+               C 176 602, 162 564, 144 556
+               C 136 552, 168 552, 198 554
+               C 214 556, 226 560, 232 572
+               C 216 556, 200 572, 204 590
+               C 208 604, 226 594, 238 564
+               C 248 538, 256 516, 260 510
+               C 262 508, 252 544, 252 578
+               C 252 596, 268 598, 282 574
+               C 280 588, 284 598, 296 596
+               C 312 594, 328 560, 340 520
+               C 344 508, 336 544, 336 576
+               C 336 596, 352 598, 366 572
+               C 366 588, 372 598, 384 594
+               C 394 590, 404 574, 410 558
+               C 404 584, 396 614, 380 624
+               C 368 632, 360 622, 372 608
+               C 386 594, 416 576, 440 562
+               C 456 554, 470 556, 474 572
+               C 458 556, 438 574, 442 592
+               C 446 604, 466 594, 478 566
+               C 476 584, 478 596, 490 594" />
+          <path id="adityaSignDot" class="aditya-cursive-stroke" d="M 288 534 L 290 534" />
+          <path id="adityaSignCross" class="aditya-cursive-stroke" d="M 322 536 L 360 534" />
+        </svg>
+        <div class="aditya-write-hint">↓ Scroll to unfold</div>
+      </div>
+
+      <main id="hero-center-stage">
+        <div class="hero-composition">
+          <div id="persona-handwritten-tag">crafted by hand</div>
+          <div id="inkblot-reveal-mask"></div>
+        </div>
+      </main>
+
+      <div id="mascot-sticker-holder"></div>
+
+      <div id="torn-horizon-wrap">
+        <svg class="torn-horizon-svg" viewBox="0 0 1440 88" preserveAspectRatio="none">
+          <path d="M0,44 C360,24 720,62 1080,40 C1260,30 1360,34 1440,38 L1440,88 L0,88 Z" fill="#ffffff"/>
+          <path id="torn-color-path" d="M0,51 C360,31 720,69 1080,47 C1260,37 1360,41 1440,45 L1440,88 L0,88 Z" fill="#00dbff"/>
+          <path class="paper-deckle-fiber" d="M0,51 C360,31 720,69 1080,47 C1260,37 1360,41 1440,45"/>
+        </svg>
+        <div id="torn-footer-strip">
+          <div id="footer-tags-row" class="footer-tags-row"></div>
+          <div class="scroll-cue-micro">↓ Scroll</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 2: HORIZONTAL JOURNEY TIMELINE (550vh STICKY STAGE)
+       ========================================================================= -->
+  <section id="journey-runway" aria-label="Journey Timeline">
+    <svg class="journey-torn-top-lip" viewBox="0 0 1440 78" preserveAspectRatio="none">
+      <path d="M0,38 C360,18 720,56 1080,34 C1260,24 1360,28 1440,32 L1440,78 L0,78 Z" fill="#ffffff"/>
+      <path d="M0,45 C360,25 720,63 1080,41 C1260,31 1360,35 1440,39 L1440,78 L0,78 Z" fill="#00dbff"/>
+      <path d="M0,45 C360,25 720,63 1080,41 C1260,31 1360,35 1440,39" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+
+    <div id="journey-sticky">
+      <div class="journey-top-bar">
+        <span style="font-family:var(--font-script); font-size:24px; color:rgba(26,24,23,0.9);">#adityakumar</span>
+        <span style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.12em; color:rgba(26,24,23,0.85);">2020 → PRESENT &nbsp; Timeline</span>
+      </div>
+
+      <div class="journey-viewport-window">
+        <div id="journey-horizontal-track"></div>
+      </div>
+
+      <div class="journey-bottom-scrubber" id="journey-bottom-scrubber">
+        <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:#1a1817; flex-shrink:0; margin-right:8px;">2020–PRESENT · The Journey So Far</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 3: FLOATING CREAM CARD 1 — THE GAME ARCHIVE (20 3D FILES)
+       ========================================================================= -->
+  <section id="games-archive-section" class="cyan-canvas-band">
+    <div class="cream-floating-card">
+      <div class="card-top-header">
+        <div>
+          <p class="card-script-kicker">games &amp; interactive worlds I built</p>
+          <div id="gamesHeaderWordmark" style="width:min(380px, 74vw);"></div>
+        </div>
+        <span class="card-status-pill">1ST CLICK: OPEN COVER • 2ND CLICK: LAUNCH GAME</span>
+      </div>
+
+      <div class="archive-scroll-area">
+        <div id="archive-files-row" class="archive-files-row"></div>
+        <div class="archive-cabinet-ledge"></div>
+      </div>
+
+      <div style="margin-top:20px; padding-top:16px; border-top:1px solid rgba(26,24,23,0.1); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span id="readout-num" style="background:var(--ink); color:#fff; font-family:var(--font-mono); font-size:11px; font-weight:800; padding:3px 9px; border-radius:6px;">01</span>
+          <span id="readout-cat" style="font-family:var(--font-mono); font-size:11px; font-weight:800; color:var(--cyan-deep); letter-spacing:0.08em;">BROWSER GAME</span>
+          <span style="opacity:0.3;">•</span>
+          <strong id="readout-title" style="font-size:15px;">Chess</strong>
+          <span id="readout-meta" style="font-size:13px; color:var(--ink-soft);">— Browser Build</span>
+        </div>
+        <span id="archive-count-label" style="font-family:var(--font-mono); font-size:11px; color:var(--ink-soft);">20 GAME FILES IN ARCHIVE</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 4: FLOATING CREAM CARD 2 — MY SOUNDTRACK (TURNTABLE + 15 CDs)
+       ========================================================================= -->
+  <section id="soundtrack-section" class="cyan-canvas-band">
+    <div class="cream-floating-card">
+      <div class="card-top-header">
+        <div>
+          <p class="card-script-kicker">in heavy rotation while building</p>
+          <div id="soundtrackHeaderWordmark" style="width:min(350px, 72vw);"></div>
+        </div>
+        <span class="card-status-pill">PICK A CD TO SPIN</span>
+      </div>
+
+      <div class="turntable-layout">
+        <div class="technics-deck">
+          <div class="platter-ring">
+            <div class="strobe-dots-ring"></div>
+            <div id="vinyl-disc" class="vinyl-disc">
+              <div id="vinyl-picture-label" class="vinyl-picture-label">
+                <strong id="vinyl-label-title" style="font-size:11px; text-transform:uppercase;">BALLER</strong>
+                <span id="vinyl-label-sub" style="font-family:var(--font-mono); font-size:7px; opacity:0.88;">SHUBH · 2022</span>
+                <div style="width:9px; height:9px; border-radius:50%; background:#f1ede4; border:1.5px solid #1a1817; margin-top:4px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="position:absolute; top:12px; right:14px; width:34%; height:80%; pointer-events:none;">
+            <div style="position:absolute; top:8px; right:10px; width:50px; height:50px; border-radius:50%; background:linear-gradient(#57534e, #1c1917); border:2px solid #a8a29e; display:flex; align-items:center; justify-content:center;">
+              <div style="width:22px; height:22px; border-radius:50%; background:#d6d3d1;"></div>
+            </div>
+            <svg style="width:100%; height:100%; overflow:visible;" viewBox="0 0 120 220">
+              <g id="s-tonearm" class="s-tonearm">
+                <path d="M84 34 L84 116 Q84 142 66 160 L54 178" stroke="#e7e5e4" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <rect x="44" y="173" width="14" height="22" rx="2" transform="rotate(28 51 184)" fill="#1c1917" stroke="#00dbff" stroke-width="1.5"/>
+              </g>
+            </svg>
+          </div>
+
+          <div style="position:absolute; bottom:14px; left:16px; display:flex; align-items:center; gap:8px;">
+            <button id="deckPowerBtn" style="background:#1a1817; color:#fff; border:none; border-radius:6px; padding:6px 12px; font-family:var(--font-mono); font-size:10px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:6px;">
+              <span id="deckLedDot" style="width:7px; height:7px; border-radius:50%; background:#ef4444;"></span>
+              <span>START / STOP</span>
+            </button>
+            <span style="font-family:var(--font-mono); font-size:9px; color:#1a1817; background:rgba(255,255,255,0.42); padding:4px 7px; border-radius:4px; font-weight:700;">33 RPM</span>
+          </div>
+
+          <div style="position:absolute; bottom:16px; right:18px; width:18px; height:74px; border-radius:4px; background:rgba(26,24,23,0.9); display:flex; justify-content:center; padding:6px 0;">
+            <div style="width:2px; height:100%; background:#57534e; position:relative;">
+              <div style="width:12px; height:7px; background:#e7e5e4; border-radius:2px; position:absolute; top:45%; left:-5px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div style="background:var(--paper-card); border-radius:20px; padding:22px; border:1px solid rgba(26,24,23,0.1);">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:14px;">
+              <div style="display:flex; align-items:center; gap:14px;">
+                <div id="nowPlayingBadge" style="width:62px; height:62px; border-radius:14px; background:var(--cyan); color:#1a1817; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:20px;">01</div>
+                <div>
+                  <span id="nowPlayingTag" style="font-family:var(--font-mono); font-size:10px; font-weight:800; color:var(--cyan-deep); letter-spacing:0.1em;">TRACK 01 • SINGLE</span>
+                  <h3 id="nowPlayingTitle" style="margin:2px 0; font-size:22px; font-weight:800;">Baller</h3>
+                  <p id="nowPlayingArtist" style="margin:0; font-size:13px; color:var(--ink-soft);">Shubh · 2022</p>
+                </div>
+              </div>
+              <span id="turntableStatePill" style="font-family:var(--font-mono); font-size:10px; font-weight:700; padding:4px 10px; border-radius:999px; background:#e7e2d8;">STANDBY</span>
+            </div>
+
+            <div style="margin-top:18px;">
+              <div id="scrubTrackBar" style="width:100%; height:7px; border-radius:99px; background:#e7e2d8; overflow:hidden; cursor:pointer;">
+                <div id="scrubFillBar" style="width:0%; height:100%; background:var(--cyan); transition:width 0.25s linear;"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11px; color:var(--ink-soft); margin-top:6px;">
+                <span id="elapsedTimeText">0:00</span>
+                <span id="totalTimeText">2:28</span>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:center; gap:16px; margin-top:10px;">
+                <button id="prevTrackBtn" style="border:none; background:#e7e2d8; width:38px; height:38px; border-radius:50%; cursor:pointer; font-weight:800;">◀</button>
+                <button id="playPauseTrackBtn" style="border:none; background:var(--cyan); color:#1a1817; width:48px; height:48px; border-radius:50%; cursor:pointer; font-size:16px; font-weight:900; box-shadow:0 8px 18px rgba(0,219,255,0.35);">▶</button>
+                <button id="nextTrackBtn" style="border:none; background:#e7e2d8; width:38px; height:38px; border-radius:50%; cursor:pointer; font-weight:800;">▶</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:rgba(248,245,238,0.9); border-radius:20px; padding:18px; border:1px solid rgba(26,24,23,0.1);">
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10.5px; font-weight:700; color:var(--ink-soft);">
+              <span>CD COLLECTION · 15 DISCS</span>
+              <span>CLICK A DISC TO SPIN</span>
+            </div>
+            <div id="cd-rack-grid" class="cd-rack-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 5: 3D OPEN STORYBOOK ("TEN CHAPTERS. ONE CONTINUOUS STORY.")
+       ========================================================================= -->
+  <section id="flipbook-section" class="flipbook-band">
+    <div id="flipbookHeaderWordmark" style="width:min(760px, 92vw); margin:0 0 32px;"></div>
+
+    <div class="hardcover-shell">
+      <div class="open-book-spread">
+        <div class="center-spine-shadow"></div>
+        <div id="bookLeafLeft" class="flipbook-leaf flipbook-leaf-left" title="Click for Previous Chapter"></div>
+        <div id="bookLeafRight" class="flipbook-leaf" title="Click for Next Chapter"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:22px; display:flex; align-items:center; gap:14px;">
+      <button id="bookPrevBtn" style="border:none; background:rgba(26,24,23,0.18); color:#1a1817; font-family:var(--font-mono); font-size:11px; font-weight:700; padding:7px 14px; border-radius:999px; cursor:pointer;">← PREV</button>
+      <div id="bookDotsRow" style="display:flex; align-items:center; gap:7px;"></div>
+      <button id="bookNextBtn" style="border:none; background:rgba(26,24,23,0.18); color:#1a1817; font-family:var(--font-mono); font-size:11px; font-weight:700; padding:7px 14px; border-radius:999px; cursor:pointer;">NEXT →</button>
+    </div>
+    <div id="bookPageCounter" style="margin-top:8px; font-family:var(--font-mono); font-size:11px; letter-spacing:0.15em; color:rgba(26,24,23,0.85); font-weight:700;">
+      01 / 10
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 6: TRUE VOLUMETRIC 3D HANDHELD PAGER MODEL ("Get in touch")
+       ========================================================================= -->
+  <section id="contact-section" class="pager-contact-band">
+    <!-- Live Dynamic Braided SVG Cable Overlay -->
+    <svg id="dynamicCableSvg" aria-hidden="true">
+      <defs>
+        <linearGradient id="cableCyanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#005b6e"/>
+          <stop offset="45%" stop-color="#66eaff"/>
+          <stop offset="100%" stop-color="#00738a"/>
+        </linearGradient>
+      </defs>
+      <path id="cableShadowPath" fill="none" stroke="rgba(0, 30, 38, 0.28)" stroke-width="17" stroke-linecap="round"/>
+      <path id="cableOuterPath" fill="none" stroke="#004d5e" stroke-width="15" stroke-linecap="round"/>
+      <path id="cableMainPath" fill="none" stroke="url(#cableCyanGrad)" stroke-width="11" stroke-linecap="round"/>
+      <path id="cableBraidPath" fill="none" stroke="rgba(255, 255, 255, 0.42)" stroke-width="2.2" stroke-dasharray="5 9" stroke-linecap="round"/>
+    </svg>
+
+    <div style="text-align:center; z-index:10;">
+      <h2 style="font-family:var(--font-script); font-size:clamp(42px, 5.5vw, 66px); color:#1a1817; margin:0; font-weight:700;">
+        Get In Touch
+      </h2>
+      <p style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:rgba(26,24,23,0.78); margin:6px 0 0; font-weight:700;">
+        DRAG TO ORBIT 3D MODEL • PLUG IN CABLE TO BOOT
+      </p>
+      <div class="pager-controls-bar">
+        <button id="pagerResetViewBtn" class="pager-micro-pill" type="button">↺ Reset Angle</button>
+        <button id="pagerFlipBackBtn" class="pager-micro-pill" type="button">⇄ Inspect Back</button>
+        <button id="cableTogglePill" class="cable-toggle-pill" type="button">⚡ Plug In Cable</button>
+      </div>
+    </div>
+
+    <div id="pager3dArena" class="pager-3d-arena" title="Drag to rotate the 3D pager" style="z-index:12; margin-bottom:96px;">
+      <div class="pager-box-stage">
+        <div id="handheldPager3d" class="handheld-pager-3d">
+          <!-- Solid Inner Core Slices (fill rounded corners cleanly) -->
+          <div class="pager-core-slice" style="transform:translateZ(-21px);" aria-hidden="true"></div>
+          <div class="pager-core-slice" style="transform:translateZ(-15px);" aria-hidden="true"></div>
+          <div class="pager-core-slice" style="transform:translateZ(-9px);" aria-hidden="true"></div>
+          <div class="pager-core-slice" style="transform:translateZ(-3px);" aria-hidden="true"></div>
+          <div class="pager-core-slice" style="transform:translateZ(3px);" aria-hidden="true"></div>
+          <div class="pager-core-slice" style="transform:translateZ(9px);" aria-hidden="true"></div>
+          <div class="pager-core-slice" style="transform:translateZ(15px);" aria-hidden="true"></div>
+          <div class="pager-core-slice" style="transform:translateZ(21px);" aria-hidden="true"></div>
+
+          <!-- ========== FRONT FACE ========== -->
+          <div class="pager-face pager-face-front">
+            <div class="pager-antenna-stub" aria-hidden="true"></div>
+            <div id="pagerGlareLayer" class="pager-glare-layer"></div>
+
+            <!-- Top Status Bar & Lanyard Eyelet -->
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:0 6px 8px;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span id="pagerStatusLed" style="width:8px; height:8px; border-radius:50%; background:rgba(26,24,23,0.45); transition:all 0.3s ease;"></span>
+                <span style="font-family:var(--font-mono); font-size:9px; font-weight:800; letter-spacing:0.12em; color:rgba(26,24,23,0.75);">CYAN-OS 26</span>
+              </div>
+              <div style="width:16px; height:16px; border-radius:50%; border:2.5px solid rgba(26,24,23,0.45); background:#0095b3;"></div>
+            </div>
+
+            <!-- Recessed Dark Glass OLED Display -->
+            <div class="oled-bezel-frame">
+              <div class="oled-screen-glass">
+                <div id="screenOffView" style="height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:8px;">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                  </svg>
+                  <span style="font-family:var(--font-mono); font-size:10px; letter-spacing:0.14em; color:rgba(255,255,255,0.42); text-transform:uppercase;">
+                    STANDBY • PLUG IN CABLE
+                  </span>
+                </div>
+
+                <div id="screenBootView" style="display:none; height:100%; flex-direction:column; align-items:center; justify-content:center; gap:10px;">
+                  <strong style="font-family:var(--font-mono); font-size:13px; letter-spacing:0.22em; color:#ffffff;">LOADING...</strong>
+                  <div style="width:74%; height:6px; border-radius:99px; background:rgba(255,255,255,0.14); overflow:hidden;">
+                    <div class="loading-progress-fill"></div>
+                  </div>
+                  <span style="font-family:var(--font-mono); font-size:8.5px; letter-spacing:0.16em; color:rgba(255,255,255,0.6);">BOOTING CONTACT CARD</span>
+                </div>
+
+                <div id="screenActiveView" style="display:none; height:100%; flex-direction:column; justify-content:space-between;">
+                  <div style="display:flex; align-items:flex-start; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.14); padding-bottom:6px;">
+                    <div>
+                      <span id="oledViewTitle" style="font-family:var(--font-mono); font-size:8.5px; letter-spacing:0.15em; color:#00dbff; font-weight:800; display:block;">CONTACT CARD</span>
+                      <span style="font-family:var(--font-script); font-size:24px; color:#ffffff; line-height:1;">Aditya Kumar</span>
+                    </div>
+                    <span style="font-family:var(--font-mono); font-size:8px; padding:2px 6px; border-radius:4px; background:rgba(52,211,153,0.18); color:#6ee7b7; border:1px solid rgba(52,211,153,0.35);">ONLINE</span>
+                  </div>
+
+                  <div id="oledViewBody" style="display:flex; flex-direction:column; gap:6px; margin:auto 0;"></div>
+
+                  <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:8.5px; color:rgba(255,255,255,0.55);">
+                    <span>@aditya_6002_kumar</span>
+                    <span>◀ ▶ OR DIAL TO CYCLE</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lower Hardware Controls -->
+            <div style="margin-top:12px; display:grid; grid-template-columns:1.25fr 1fr; align-items:center; gap:10px; padding:0 4px;">
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <div style="display:grid; grid-template-columns:repeat(6, 6px); gap:5px; opacity:0.65;">
+                  <span style="width:5px; height:5px; border-radius:50%; background:#1a1817;"></span>
+                  <span style="width:5px; height:5px; border-radius:50%; background:#1a1817;"></span>
+                  <span style="width:5px; height:5px; border-radius:50%; background:#1a1817;"></span>
+                  <span style="width:5px; height:5px; border-radius:50%; background:#1a1817;"></span>
+                  <span style="width:5px; height:5px; border-radius:50%; background:#1a1817;"></span>
+                  <span style="width:5px; height:5px; border-radius:50%; background:#1a1817;"></span>
+                  <span style="width:5px; height:5px; border-radius:50%; background:#1a1817;"></span>
+                  <span style="width:5px; height:5px; border-radius:50%; background:#1a1817;"></span>
+                  <span style="width:5px; height:5px; border-radius:50%; background:#1a1817;"></span>
+                  <span style="width:5px; height:5px; border-radius:50%; background:#1a1817;"></span>
+                  <span style="width:5px; height:5px; border-radius:50%; background:#1a1817;"></span>
+                  <span style="width:5px; height:5px; border-radius:50%; background:#1a1817;"></span>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:9px;">
+                  <button id="keyPrevBtn" class="tactile-key-3d" title="Previous Card">◀</button>
+                  <button id="keyNextBtn" class="tactile-key-3d" title="Next Card">▶</button>
+                  <button id="keyPowerCopyBtn" class="tactile-key-3d" style="color:var(--cyan);" title="Quick Copy Email">⚡</button>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:center;">
+                <button id="jogWheelBtn" class="jog-wheel-3d" title="Spin Rotary Dial to Cycle Screen">
+                  <div style="width:42px; height:42px; border-radius:50%; background:#1a1817; border:1px solid rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center;">
+                    <span style="width:8px; height:8px; border-radius:50%; background:var(--cyan);"></span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Front Bottom Accent Notch -->
+            <div style="margin-top:8px; display:flex; justify-content:center;">
+              <div style="width:48px; height:5px; border-radius:99px; background:rgba(0, 62, 76, 0.5);"></div>
+            </div>
+          </div>
+
+          <!-- ========== BACK FACE ========== -->
+          <div class="pager-face pager-face-back">
+            <span class="pager-corner-screw" style="top:16px; left:16px;" aria-hidden="true"></span>
+            <span class="pager-corner-screw" style="top:16px; right:16px;" aria-hidden="true"></span>
+            <span class="pager-corner-screw" style="bottom:16px; left:16px;" aria-hidden="true"></span>
+            <span class="pager-corner-screw" style="bottom:16px; right:16px;" aria-hidden="true"></span>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:0 12px;">
+              <span style="font-family:var(--font-mono); font-size:9px; font-weight:800; letter-spacing:0.16em; opacity:0.8;">SERIES 01 · MK-IV</span>
+              <span style="font-family:var(--font-mono); font-size:8.5px; padding:2px 7px; border-radius:99px; border:1px solid rgba(255,255,255,0.3); opacity:0.85;">CE · FC</span>
+            </div>
+
+            <div style="text-align:center; margin:8px 0;">
+              <div style="font-family:var(--font-script); font-size:100px; line-height:1; color:#ffffff; text-shadow:0 2px 6px rgba(0,0,0,0.28);">M.N.S</div>
+              <div style="font-family:var(--font-mono); font-size:9px; letter-spacing:0.2em; opacity:0.75; margin-top:4px;">PORTFOLIO COMMUNICATOR</div>
+            </div>
+
+            <div class="pager-battery-door">
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; border-bottom:1px solid rgba(255,255,255,0.12); padding-bottom:6px;">
+                <span style="opacity:0.7;">POWER</span>
+                <strong>5V ⎓ 2.4A USB-C</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; border-bottom:1px solid rgba(255,255,255,0.12); padding-bottom:6px;">
+                <span style="opacity:0.7;">ORIGIN</span>
+                <strong>INDIA (IST)</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px;">
+                <span style="opacity:0.7;">SERIAL</span>
+                <strong>AK-2026-040K</strong>
+              </div>
+              <div style="height:26px; border-radius:6px; background:repeating-linear-gradient(90deg, rgba(255,255,255,0.75) 0 2px, transparent 2px 5px, rgba(255,255,255,0.75) 5px 9px, transparent 9px 12px); opacity:0.55; margin-top:4px;"></div>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; font-family:var(--font-mono); font-size:8.5px; opacity:0.75;">
+              <span>DESIGNED BY ADITYA</span>
+              <span>@aditya_6002_kumar</span>
+            </div>
+          </div>
+
+          <!-- ========== LEFT & RIGHT CHAMFERED SIDE RAILS ========== -->
+          <div class="pager-face pager-face-left" aria-hidden="true">
+            <div class="side-hw-btn" title="Volume Up"></div>
+            <div class="side-hw-btn" style="height:30px;" title="Mode Toggle"></div>
+            <div style="display:flex; flex-direction:column; gap:5px; margin-top:10px;">
+              <span class="side-grip-ridge"></span>
+              <span class="side-grip-ridge"></span>
+              <span class="side-grip-ridge"></span>
+            </div>
+          </div>
+
+          <div class="pager-face pager-face-right" aria-hidden="true">
+            <div style="width:12px; height:64px; border-radius:99px; background:rgba(0,48,60,0.65); border:1px solid rgba(255,255,255,0.22); box-shadow:inset 0 2px 4px rgba(0,0,0,0.45);"></div>
+            <div style="width:10px; height:10px; border-radius:50%; background:rgba(26,24,23,0.75); border:1px solid rgba(255,255,255,0.2);"></div>
+            <div style="display:flex; flex-direction:column; gap:5px; margin-top:6px;">
+              <span class="side-grip-ridge"></span>
+              <span class="side-grip-ridge"></span>
+              <span class="side-grip-ridge"></span>
+            </div>
+          </div>
+
+          <!-- ========== TOP EDGE ========== -->
+          <div class="pager-face pager-face-top" aria-hidden="true">
+            <div style="width:26px; height:12px; border-radius:99px; background:#1a1817; border:1px solid rgba(255,255,255,0.2);"></div>
+            <div style="width:42px; height:6px; border-radius:99px; background:rgba(0,55,68,0.45);"></div>
+            <div style="width:16px; height:16px; border-radius:50%; background:rgba(0,48,60,0.5); border:2px solid rgba(255,255,255,0.28);"></div>
+          </div>
+
+          <!-- ========== BOTTOM EDGE (RECESSED USB-C PORT) ========== -->
+          <div class="pager-face pager-face-bottom" aria-hidden="true">
+            <div style="width:6px; height:6px; border-radius:50%; background:rgba(0,25,32,0.7);"></div>
+            <div style="width:62px; height:14px; border-radius:99px; background:#0f0d0c; border:1.5px solid rgba(255,255,255,0.26); box-shadow:inset 0 2px 6px #000; display:flex; align-items:center; justify-content:center;">
+              <div style="width:38px; height:3px; border-radius:99px; background:#52525b;"></div>
+            </div>
+            <div style="width:6px; height:6px; border-radius:50%; background:rgba(0,25,32,0.7);"></div>
+          </div>
+
+          <!-- ========== 3D-ATTACHED USB-C CONNECTOR HEAD ========== -->
+          <div id="usbPlug3d" class="usbc-plug-3d" title="Click to plug/unplug USB-C connector">
+            <div class="usbc-metal-tip"></div>
+            <div class="usbc-boot-shell">
+              <div style="width:20px; height:2px; background:rgba(0,0,0,0.28); border-radius:2px;"></div>
+              <div style="width:20px; height:2px; background:rgba(0,0,0,0.28); border-radius:2px;"></div>
+            </div>
+            <div class="usbc-strain-relief">
+              <span id="cablePortAnchor"></span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div id="pagerShadowFloor" class="pager-shadow-floor" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       STANDALONE JAVASCRIPT ENGINE
+       ========================================================================= -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 0. HELPERS: CLAMP, CARDSTOCK GRAIN, TOAST, CLIPBOARD, AUDIO SYNTH, MENU
+    // -------------------------------------------------------------------------
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+    (function initCardstockGrain() {
+      const c = document.createElement('canvas');
+      c.width = 240;
+      c.height = 240;
+      const ctx = c.getContext('2d');
+      if (ctx) {
+        const img = ctx.createImageData(240, 240);
+        for (let i = 0; i < img.data.length; i += 4) {
+          const v = 180 + Math.floor(Math.random() * 75);
+          img.data[i] = v;
+          img.data[i + 1] = v;
+          img.data[i + 2] = v;
+          img.data[i + 3] = 255;
+        }
+        ctx.putImageData(img, 0, 0);
+        document.documentElement.style.setProperty('--paper-grain-url', `url(${c.toDataURL('image/png')})`);
+      }
+    })();
+
+    const toastPill = document.getElementById('toastPill');
+    let toastTimer = null;
+    function showToast(msg) {
+      if (!toastPill) return;
+      toastPill.textContent = msg;
+      toastPill.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastPill.classList.remove('show'), 2200);
+    }
+
+    function copyTextFallback(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label || `Copied: ${text}`);
+      } catch (e) {
+        showToast(label || text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    let audioCtx = null;
+    function playClickTone(freq = 520, dur = 0.04) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    const menuOpenBtn = document.getElementById('menuOpenBtn');
+    const menuPopover = document.getElementById('menuPopover');
+    if (menuOpenBtn && menuPopover) {
+      menuOpenBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = menuPopover.classList.toggle('open');
+        menuOpenBtn.setAttribute('aria-expanded', String(isOpen));
+        playClickTone(580, 0.03);
+      });
+      menuPopover.querySelectorAll('a.menu-item').forEach((link) => {
+        link.addEventListener('click', () => {
+          menuPopover.classList.remove('open');
+          menuOpenBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!menuPopover.contains(e.target) && e.target !== menuOpenBtn) {
+          menuPopover.classList.remove('open');
+          menuOpenBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 1. BUBBLE-PERFORATED WORDMARK ENGINE & 7 MASCOT PERSONAS
+    // -------------------------------------------------------------------------
+    let svgUid = 0;
+    function renderBubbleWordmarkSVG(lines, fillHex, holeHex, maxWidthPx = 760) {
+      svgUid++;
+      const uid = `bw_${svgUid}`;
+      const lineHeight = 128;
+      const svgW = 860;
+      const svgH = lines.length * lineHeight + 24;
+
+      let holesMarkup = '';
+      for (let r = 0; r < lines.length; r++) {
+        const baseY = r * lineHeight + 68;
+        for (let i = 0; i < 34; i++) {
+          const seed = (r * 97 + i * 31 + lines[r].length * 13) % 100;
+          const cx = 64 + ((i * 23 + seed * 3) % (svgW - 128));
+          const cy = baseY + (((seed % 7) - 3) * 13);
+          const rad = 4.5 + (seed % 9);
+          holesMarkup += `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="#000000"/>`;
+        }
+      }
+
+      const textMarkup = lines.map((line, idx) => {
+        const yPos = idx * lineHeight + 114;
+        const fontSize = line.length > 10 ? 104 : 124;
+        return `<text x="50%" y="${yPos}" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="${fontSize}" letter-spacing="-3" fill="#ffffff">${line}</text>`;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 ${svgW} ${svgH}" style="width:100%; max-width:${maxWidthPx}px; height:auto; display:block; margin:0 auto; overflow:visible;">
+          <defs>
+            <mask id="mask_${uid}">
+              <rect width="${svgW}" height="${svgH}" fill="#000000"/>
+              ${textMarkup}
+              ${holesMarkup}
+            </mask>
+          </defs>
+          <rect width="${svgW}" height="${svgH}" fill="${fillHex}" mask="url(#mask_${uid})"/>
+        </svg>
+      `;
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    const personas = [
+      { bg: '#f1ede4', textFill: '#00dbff', tornFill: '#00dbff', footerText: '#1a1817', headerInk: '#1a1817', hairline: 'rgba(26, 24, 23, 0.25)', kicker: 'crafted by hand', words: ['PORT', 'FOLIO'], mascotSrc: 'mascots/Standing.png', alt: 'Aditya Kumar — Standing Mascot', tags: ['Thinker & Designer', 'Problem Solver', 'Programmer', 'Future Doctor'] },
+      { bg: '#00dbff', textFill: '#1a1817', tornFill: '#f1ede4', footerText: '#1a1817', headerInk: '#1a1817', hairline: 'rgba(26, 24, 23, 0.35)', kicker: 'only cool stuff', words: ['PROGR', 'AMMER'], mascotSrc: 'mascots/Programmer.png', alt: 'Aditya Kumar — Programmer Mascot', tags: ['TypeScript', 'React', 'Three.js', 'Only Cool Stuff'] },
+      { bg: '#f1ede4', textFill: '#00dbff', tornFill: '#00dbff', footerText: '#1a1817', headerInk: '#1a1817', hairline: 'rgba(26, 24, 23, 0.25)', kicker: 'healing & science', words: ['FUTURE', 'DOCTOR'], mascotSrc: 'mascots/Future_Doctor.png', alt: 'Aditya Kumar — Future Doctor Mascot', tags: ['MBBS', 'Medicine', 'Clinical Care', 'Future Doctor'] },
+      { bg: '#00dbff', textFill: '#1a1817', tornFill: '#f1ede4', footerText: '#1a1817', headerInk: '#1a1817', hairline: 'rgba(26, 24, 23, 0.35)', kicker: 'thinking in systems', words: ['DESI', 'GNER'], mascotSrc: 'mascots/Desi_Gner.png', alt: 'Aditya Kumar — Desi Gner Mascot', tags: ['Visual Identity', 'Typography', 'Art Direction', 'Sketchbook'] },
+      { bg: '#f1ede4', textFill: '#00dbff', tornFill: '#00dbff', footerText: '#1a1817', headerInk: '#1a1817', hairline: 'rgba(26, 24, 23, 0.25)', kicker: 'every twist, logic', words: ['PROBLEM', 'SOLVER'], mascotSrc: 'mascots/Problem_Solver.png', alt: 'Aditya Kumar — Problem Solver Mascot', tags: ['Architecture', 'Edge Cases', 'Debugging', 'Clean Systems'] },
+      { bg: '#00dbff', textFill: '#1a1817', tornFill: '#f1ede4', footerText: '#1a1817', headerInk: '#1a1817', hairline: 'rgba(26, 24, 23, 0.35)', kicker: 'always mid-chapter', words: ['FAST', 'LEARNER'], mascotSrc: 'mascots/Fast_Learner.png', alt: 'Aditya Kumar — Fast Learner Mascot', tags: ['New Stacks', 'Graphics', 'Shaders', 'Always Reading'] },
+      { bg: '#f1ede4', textFill: '#00dbff', tornFill: '#00dbff', footerText: '#1a1817', headerInk: '#1a1817', hairline: 'rgba(26, 24, 23, 0.25)', kicker: 'every hat, one craft', words: ['JACK OF ALL', 'TRADES'], mascotSrc: 'mascots/Jack_Of_All_Traits.png', alt: 'Aditya Kumar — Jack of All Traits Mascot', tags: ['Design', 'Engineering', 'Medicine', 'Jack of All Trades'] }
+    ];
+
+    personas.forEach((p) => {
+      const preloadImg = new Image();
+      preloadImg.src = p.mascotSrc;
+    });
+
+    const heroStickyEl = document.getElementById('hero-sticky');
+    const tornColorPath = document.getElementById('torn-color-path');
+    const tornFooterStrip = document.getElementById('torn-footer-strip');
+    const footerTagsRow = document.getElementById('footer-tags-row');
+    const headerSignatureLink = document.getElementById('headerSignatureLink');
+    const hairlineLeft = document.getElementById('hairlineLeft');
+    const hairlineRight = document.getElementById('hairlineRight');
+    const personaTagEl = document.getElementById('persona-handwritten-tag');
+    const inkblotMask = document.getElementById('inkblot-reveal-mask');
+    const mascotHolder = document.getElementById('mascot-sticker-holder');
+
+    let currentPersonaIdx = -1;
+    function applyHeroPersona(idx) {
+      if (idx === currentPersonaIdx) return;
+      currentPersonaIdx = idx;
+      const p = personas[idx] || personas[0];
+      if (heroStickyEl) heroStickyEl.style.backgroundColor = p.bg;
+      if (personaTagEl) {
+        personaTagEl.textContent = p.kicker;
+        personaTagEl.style.color = p.bg === '#00dbff' ? 'rgba(26,24,23,0.85)' : '#5c5752';
+      }
+      if (inkblotMask) inkblotMask.innerHTML = renderBubbleWordmarkSVG(p.words, p.textFill, p.bg, 820);
+      if (mascotHolder) {
+        const blendClass = p.bg === '#f1ede4' ? 'on-cream' : 'on-cyan';
+        mascotHolder.innerHTML = `<img class="mascot-sticker-img ${blendClass}" src="${escapeAttr(p.mascotSrc)}" alt="${escapeAttr(p.alt)}" />`;
+      }
+      if (tornColorPath) tornColorPath.setAttribute('fill', p.tornFill);
+      if (tornFooterStrip) {
+        tornFooterStrip.style.backgroundColor = p.tornFill;
+        tornFooterStrip.style.color = p.footerText;
+      }
+      if (headerSignatureLink) headerSignatureLink.style.color = p.headerInk;
+      if (hairlineLeft) hairlineLeft.style.backgroundColor = p.hairline;
+      if (hairlineRight) hairlineRight.style.backgroundColor = p.hairline;
+      if (footerTagsRow) {
+        footerTagsRow.innerHTML = p.tags.map((tag, i) => `<span>${tag}</span>${i < p.tags.length - 1 ? '<span style="opacity:0.4;">|</span>' : ''}`).join('');
+      }
+    }
+    applyHeroPersona(0);
+
+    // -------------------------------------------------------------------------
+    // 2. HORIZONTAL JOURNEY TIMELINE (10 MILESTONES)
+    // -------------------------------------------------------------------------
+    const milestones = [
+      { idx: '01', year: 'MAR 2020', kicker: 'THE FIRST SPARK', title: 'Started Coding · WhiteHat Jr', desc: 'Took my first steps into programming in March 2020 through WhiteHat Jr—diving into logic, algorithms, and building interactive apps and games from scratch using platforms like Code.org and Thunkable.', note: 'where curiosity first clicked' },
+      { idx: '02', year: '2021–2022', kicker: 'BUILDING THE FOUNDATION', title: 'Web Dev & Core Languages', desc: 'Expanded rapidly into full-stack web fundamentals—mastering HTML, CSS, JavaScript, and Python. Moved into real developer workflows using Visual Studio Code, GitHub, and Snack-Expo to ship working browser apps and mobile prototypes.', note: 'turning ideas into live code' },
+      { idx: '03', year: '2023', kicker: 'ACADEMIC MILESTONE', title: 'Completed Class 10th', desc: 'Successfully completed my 10th board examinations while steadily growing my coding portfolio. Even as academic demands increased, programming stayed my daily creative outlet and technical obsession.', note: 'balancing books & builds' },
+      { idx: '04', year: 'SEP 2024', kicker: 'REAL-WORLD EXPERIENCE', title: 'Assistant Manager · ZipX.app Logistics', desc: 'Joined ZipX.app Logistics Pvt. Ltd. (Patna, Bihar) as an Assistant Manager starting September 1, 2024. Gained hands-on exposure to real-world operations, team coordination, and professional execution—building a strong track record of sincerity, dedication, and hard work.', note: 'stepping into the real world' },
+      { idx: '05', year: 'NOV 2024', kicker: 'FOUR YEARS OF DEDICATION', title: 'Completed WhiteHat Jr Course & Title', desc: 'Wrapped up over four and a half years of structured coding in November 2024, officially obtaining the WhiteHat Jr. title at the end. Emerged as a skilled Web Developer with 5+ years of hands-on experience shipping projects across Code.org, GitHub, VS Code, Snack-Expo, and Thunkable.', note: 'from first lines to full builds' },
+      { idx: '06', year: '2025', kicker: 'HIGH SCHOOL GRADUATE', title: 'Completed Class 12th (PCB)', desc: 'Completed my 12th board exams in the PCB (Physics, Chemistry, Biology) stream. Kept my passion for software engineering alive alongside intensive science coursework—bridging analytical thinking in biology with problem-solving in code.', note: 'science, code & grit' },
+      { idx: '07', year: '2025', kicker: 'A MAJOR BREAKTHROUGH', title: 'Cleared NEET 2025', desc: 'Successfully cleared NEET 2025 through focused, disciplined preparation—opening the door to a career in medicine while continuing to build, design, and ship software products.', note: 'medicine meets engineering' },
+      { idx: '08', year: 'NOV 2025', kicker: 'WRAPPING UP A CHAPTER', title: 'Concluded ZipX.app Tenure', desc: 'Completed my tenure as Assistant Manager at ZipX.app Logistics Pvt. Ltd. on November 1, 2025, leaving with an excellent track record and practical leadership experience that continues to shape how I build and collaborate.', note: 'onward to bigger things' },
+      { idx: '09', year: 'FEB 2026', kicker: 'NEXT-GEN TECH', title: 'AI & ML · IIT Patna', desc: 'Selected in Batch 03 for the Professional Certificate Program in Artificial Intelligence and Machine Learning by IIT Patna (powered by PW Medharthi), commencing February 2026—leveling up in AI, machine learning, and modern intelligent systems.', note: 'stepping into AI & ML' },
+      { idx: '10', year: 'PRESENT', kicker: 'STILL UNDER CONSTRUCTION', title: 'Developer, Learner & Future Doctor', desc: 'With over 5 years of experience in HTML, CSS, JavaScript, and Python, I now move fluidly between medicine, web development, and AI/ML—turning curiosity into real, interactive products.', note: 'just getting started' }
+    ];
+
+    const journeyTrack = document.getElementById('journey-horizontal-track');
+    const journeyScrubber = document.getElementById('journey-bottom-scrubber');
+    const journeyRunway = document.getElementById('journey-runway');
+
+    milestones.forEach((m, i) => {
+      if (journeyTrack) {
+        const card = document.createElement('div');
+        card.className = 'milestone-card';
+        card.innerHTML = `
+          <div class="ms-cursive-note">
+            <span>${m.note}</span>
+            <svg width="36" height="16" viewBox="0 0 36 16" fill="none"><path d="M2 12 Q18 2 34 10" stroke="#1a1817" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <div class="ms-meta-row">
+            <span class="ms-index-pill">${m.idx}</span>
+            <span class="ms-year-label">${m.year}</span>
+          </div>
+          <div class="ms-kicker">${m.kicker}</div>
+          <h3 class="ms-heading">${m.title}</h3>
+          <p class="ms-body">${m.desc}</p>
+          ${i < milestones.length - 1 ? `
+            <svg style="position:absolute; right:-58px; top:52%; width:54px; height:32px; overflow:visible; pointer-events:none;" viewBox="0 0 54 32" fill="none">
+              <path d="M0 16 C18 4, 34 28, 52 14" stroke="rgba(26,24,23,0.45)" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>
+              <circle cx="52" cy="14" r="3" fill="#1a1817"/>
+            </svg>
+          ` : ''}
+        `;
+        journeyTrack.appendChild(card);
+      }
+
+      if (journeyScrubber) {
+        const pill = document.createElement('button');
+        pill.className = 'year-pill-btn' + (i === 0 ? ' active' : '');
+        pill.textContent = `${m.idx} · ${m.year}`;
+        pill.addEventListener('click', () => {
+          const jStart = journeyRunway.offsetTop + 86;
+          const jMax = Math.max(1, journeyRunway.offsetHeight - 86 - window.innerHeight);
+          window.scrollTo({ top: jStart + (i / (milestones.length - 1)) * jMax, behavior: 'smooth' });
+        });
+        journeyScrubber.appendChild(pill);
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // 3. THE GAME ARCHIVE (20 INTERACTIVE 3D FILES)
+    // -------------------------------------------------------------------------
+    const gamesHeaderWordmark = document.getElementById('gamesHeaderWordmark');
+    if (gamesHeaderWordmark) {
+      gamesHeaderWordmark.innerHTML = renderBubbleWordmarkSVG(['My Projects'], '#00dbff', '#f1ede4', 440);
+    }
+
+    const gameFilesData = [
+      { num: '01', title: 'Chess', cat: 'STRATEGY', engine: 'Browser Build', coverSrc: 'games/game01.png', url: 'https://codepen.io/xkiifhub-the-sans/full/GgqwqbM', bg: '#1e293b', fg: '#f8fafc', h: 248, w: 38 },
+      { num: '02', title: 'Tic-Tac-Toe', cat: 'CLASSIC', engine: 'Browser Build', coverSrc: 'games/game02.png', url: 'https://codepen.io/xkiifhub-the-sans/full/bNeQePK', bg: '#9333ea', fg: '#ffffff', h: 256, w: 40 },
+      { num: '03', title: 'Fruit-cutter', cat: 'ARCADE', engine: 'Canvas Game', coverSrc: 'games/game03.png', url: 'https://codepen.io/xkiifhub-the-sans/full/gbMQMKW', bg: '#0f766e', fg: '#ffffff', h: 242, w: 36 },
+      { num: '04', title: 'Kill-The-Virus', cat: 'ACTION', engine: 'Browser Build', coverSrc: 'games/game04.png', url: 'https://codepen.io/xkiifhub-the-sans/full/zxBMKdq', bg: '#000000', fg: '#ffffff', h: 236, w: 36 },
+      { num: '05', title: 'Music-Player', cat: 'AUDIO APP', engine: 'Web App', coverSrc: 'games/game05.png', url: 'https://miragehba.github.io/Tinkly_Music_Player/', bg: '#04ABF8', fg: '#ffffff', h: 246, w: 38 },
+      { num: '06', title: 'Quotes', cat: 'UTILITY', engine: 'Web App', coverSrc: 'games/game06.png', url: 'https://miragehba.github.io/New_Quotes/', bg: '#FFA500', fg: '#ffffff', h: 252, w: 40 },
+      { num: '07', title: 'Rubiks-Cube', cat: '3D PUZZLE', engine: 'WebGL / JS', coverSrc: 'games/game07.png', url: 'https://miragehba.github.io/Rubik-s_Cube/', bg: '#4f46e5', fg: '#ffffff', h: 244, w: 38 },
+      { num: '08', title: 'Draw', cat: 'CREATIVE', engine: 'Canvas App', coverSrc: 'games/game08.png', url: 'https://miragehba.github.io/Drawing_App/', bg: '#18181b', fg: '#ffffff', h: 254, w: 40 },
+      { num: '09', title: 'Fly', cat: 'ARCADE', engine: 'Browser Build', coverSrc: 'games/game09.png', url: 'https://miragehba.github.io/Mirage/', bg: '#0f766e', fg: '#ffffff', h: 240, w: 36 },
+      { num: '10', title: 'Cricket', cat: 'SPORTS', engine: 'Browser Build', coverSrc: 'games/game10.png', url: 'https://miragehba.github.io/Cricket/', bg: '#9333ea', fg: '#ffffff', h: 246, w: 38 },
+      { num: '11', title: 'To-Do-List', cat: 'PRODUCTIVITY', engine: 'Web App', coverSrc: 'games/game11.png', url: 'https://miragehba.github.io/To_Do_List/', bg: '#C19A6B', fg: '#ffffff', h: 236, w: 40 },
+      { num: '12', title: 'Snake', cat: 'RETRO', engine: 'Canvas Game', coverSrc: 'games/game12.png', url: 'https://miragehba.github.io/Dot_Man/', bg: '#0f766e', fg: '#ffffff', h: 256, w: 36 },
+      { num: '13', title: 'Design', cat: 'EXPERIMENT', engine: 'Web Art', coverSrc: 'games/game13.png', url: 'https://miragehba.github.io/I_Love_Coding/', bg: '#0f766e', fg: '#ffffff', h: 242, w: 38 },
+      { num: '14', title: 'Interactive-Particles', cat: 'PHYSICS', engine: 'Canvas FX', coverSrc: 'games/game14.png', url: 'https://miragehba.github.io/Particles_Effect/', bg: '#C19A6B', fg: '#ffffff', h: 236, w: 40 },
+      { num: '15', title: 'Jet-Racer', cat: 'RACING', engine: 'Browser Build', coverSrc: 'games/game15.png', url: 'https://miragehba.github.io/Jet_Racer/', bg: '#000000', fg: '#ffffff', h: 248, w: 36 },
+      { num: '16', title: 'War', cat: 'ARCADE', engine: 'Game Lab', coverSrc: 'games/game16.png', url: 'https://studio.code.org/projects/gamelab/3caad39e-6a51-40f2-aa94-6378a2e8c02a', bg: '#FFA500', fg: '#ffffff', h: 236, w: 36 },
+      { num: '17', title: 'Radius-Raid', cat: 'SHOOTER', engine: 'Canvas Game', coverSrc: 'games/game17.png', url: 'https://miragehba.github.io/Radius_Raid/', bg: '#000000', fg: '#ffffff', h: 256, w: 40 },
+      { num: '18', title: 'Zombies', cat: 'SURVIVAL', engine: 'Browser Build', coverSrc: 'games/game18.png', url: 'https://miragehba.github.io/Zombies/', bg: '#0f766e', fg: '#ffffff', h: 248, w: 36 },
+      { num: '19', title: 'Typing-Speed-Test', cat: 'UTILITY', engine: 'Web App', coverSrc: 'games/game19.png', url: 'https://miragehba.github.io/Typing_Speed_Test/', bg: '#04ABF8', fg: '#ffffff', h: 232, w: 40 },
+      { num: '20', title: 'Pacman-3D', cat: '3D ARCADE', engine: 'WebGL / 3D', coverSrc: 'games/game20.png', url: 'https://miragehba.github.io/Pacman_3D/', bg: '#9333ea', fg: '#ffffff', h: 256, w: 36 }
+    ];
+
+    const archiveRow = document.getElementById('archive-files-row');
+    const archiveCountLabel = document.getElementById('archive-count-label');
+    if (archiveCountLabel) archiveCountLabel.textContent = `${gameFilesData.length} GAME FILES IN ARCHIVE`;
+    let openFileIndex = -1;
+
+    function updateFileReadout(idx) {
+      const g = gameFilesData[idx] || gameFilesData[0];
+      const numEl = document.getElementById('readout-num');
+      const catEl = document.getElementById('readout-cat');
+      const titleEl = document.getElementById('readout-title');
+      const metaEl = document.getElementById('readout-meta');
+      if (numEl) numEl.textContent = g.num;
+      if (catEl) catEl.textContent = g.cat;
+      if (titleEl) titleEl.textContent = g.title;
+      if (metaEl) metaEl.textContent = `— ${g.engine}`;
+    }
+
+    function launchGameFile(g) {
+      const targetUrl = (g.url || '').trim();
+      if (targetUrl) {
+        playClickTone(720, 0.06);
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        playClickTone(340, 0.05);
+        showToast(`Add URL for "${g.title}" in gameFilesData`);
+      }
+    }
+
+    if (archiveRow) {
+      gameFilesData.forEach((g, idx) => {
+        const fileEl = document.createElement('div');
+        fileEl.className = 'archive-file-3d';
+        fileEl.style.width = `${g.w}px`;
+        fileEl.style.height = `${g.h}px`;
+        fileEl.style.backgroundColor = g.bg;
+        fileEl.style.color = g.fg;
+
+        const safeCover = escapeAttr(g.coverSrc || '');
+        fileEl.innerHTML = `
+          <div class="file-spine-view">
+            <span style="font-family:var(--font-mono); font-size:8.5px; font-weight:800; opacity:0.8;">${g.num}</span>
+            <span style="writing-mode:vertical-rl; transform:rotate(180deg); font-size:10.5px; font-weight:800; letter-spacing:0.04em; max-height:175px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${g.title}</span>
+            <span style="width:12px; height:2px; background:currentColor; opacity:0.5;"></span>
+          </div>
+          <div class="file-cover-view" style="background:${g.bg}; color:${g.fg};">
+            ${safeCover ? `<img class="file-cover-img" src="${safeCover}" alt="${escapeAttr(g.title)} Cover" onload="this.parentElement.classList.add('has-image');" onerror="this.style.display='none';" />` : ''}
+            <div class="file-cover-overlay">
+              <div class="file-cover-text-fallback">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <span style="font-family:var(--font-mono); font-size:8px; letter-spacing:0.1em; opacity:0.82;">FILE #${g.num}</span>
+                  <span style="font-family:var(--font-mono); font-size:7.5px; padding:1px 5px; border-radius:4px; background:rgba(0,0,0,0.2);">COVER</span>
+                </div>
+                <span style="font-family:var(--font-mono); font-size:8px; letter-spacing:0.08em; opacity:0.78; display:block; margin-bottom:4px;">${g.cat}</span>
+                <strong style="font-size:14.5px; line-height:1.25; display:block;">${g.title}</strong>
+                <span style="font-size:10px; opacity:0.8; display:block; margin-top:4px;">${g.engine}</span>
+              </div>
+              <div style="padding-top:8px;">
+                <span class="file-launch-badge">PLAY GAME ↗</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        fileEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (openFileIndex !== idx) {
+            openFileIndex = idx;
+            document.querySelectorAll('.archive-file-3d').forEach((el, i) => {
+              el.classList.toggle('flipped', i === idx);
+            });
+            updateFileReadout(idx);
+            playClickTone(460 + idx * 18, 0.04);
+          } else {
+            launchGameFile(g);
+          }
+        });
+
+        archiveRow.appendChild(fileEl);
+      });
+    }
+    updateFileReadout(0);
+
+    // -------------------------------------------------------------------------
+    // 4. MY SOUNDTRACK (TURNTABLE + 15 TRACKS)
+    // -------------------------------------------------------------------------
+    const soundtrackHeaderWordmark = document.getElementById('soundtrackHeaderWordmark');
+    if (soundtrackHeaderWordmark) {
+      soundtrackHeaderWordmark.innerHTML = renderBubbleWordmarkSVG([' My Soundtrack'], '#00dbff', '#f1ede4', 420);
+    }
+
+    const tracksData = [
+       { num: '01', title: 'Tu Hai Kahan', src: 'music/01.mp3', coverSrc: 'music/01.png', dur: 148, color: '#00dbff' },
+      { num: '02', title: 'Old Town Road', src: 'music/02.mp3', coverSrc: 'music/02.png', dur: 204, color: '#e11d48' },
+      { num: '03', title: 'Jhoot', src: 'music/03.mp3', coverSrc: 'music/03.png', dur: 176, color: '#2563eb' },
+      { num: '04', title: 'Bande Hain Hum Uske', src: 'music/04.mp3', coverSrc: 'music/04.png', dur: 192, color: '#7c3aed' },
+      { num: '05', title: 'Believer', src: 'music/05.mp3', coverSrc: 'music/05.png', dur: 270, color: '#18181b' },
+      { num: '06', title: 'Janaab-e-Aali', src: 'music/06.mp3', coverSrc: 'music/06.png', dur: 164, color: '#059669' },
+      { num: '07', title: 'Woh Raat', src: 'music/07.mp3', coverSrc: 'music/07.png', dur: 215, color: '#d97706' },
+      { num: '08', title: 'Safar', src: 'music/08.mp3', coverSrc: 'music/08.png', dur: 185, color: '#0284c7' },
+      { num: '09', title: 'Aasan Nahin Yahan', src: 'music/09.mp3', coverSrc: 'music/09.png', dur: 174, color: '#dc2626' },
+      { num: '10', title: 'Tu Chahiye', src: 'music/10.mp3', coverSrc: 'music/10.png', dur: 198, color: '#4f46e5' },
+      { num: '11', title: 'Aarambh Hai Prachand', src: 'music/11.mp3', coverSrc: 'music/11.png', dur: 200, color: '#8b5cf6' },
+      { num: '12', title: 'Bye', src: 'music/12.mp3', coverSrc: 'music/12.png', dur: 355, color: '#ec4899' },
+      { num: '13', title: 'Give Me Some Sunshine', src: 'music/13.mp3', coverSrc: 'music/13.png', dur: 240, color: '#f59e0b' },
+      { num: '14', title: 'Nila Aasman', src: 'music/14.mp3', coverSrc: 'music/14.png', dur: 220, color: '#ca8a04' },
+      { num: '15', title: 'O Shera', src: 'music/15.mp3', coverSrc: 'music/15.png', dur: 190, color: '#7c2d12' }
+    ];
+
+    const audioPlayer = new Audio();
+    audioPlayer.preload = 'metadata';
+
+    let activeTrackIdx = 0;
+    let isSpinning = false;
+    let trackElapsedSec = 0;
+
+    const vinylDisc = document.getElementById('vinyl-disc');
+    const sTonearm = document.getElementById('s-tonearm');
+    const deckLedDot = document.getElementById('deckLedDot');
+    const turntableStatePill = document.getElementById('turntableStatePill');
+    const playPauseTrackBtn = document.getElementById('playPauseTrackBtn');
+    const cdRackGrid = document.getElementById('cd-rack-grid');
+
+    function formatTimeSec(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function loadActiveTrackSource() {
+      const t = tracksData[activeTrackIdx];
+      if (!audioPlayer.src.endsWith(t.src)) {
+        audioPlayer.src = t.src;
+        audioPlayer.load();
+      }
+    }
+
+    function syncTrackUI() {
+      const t = tracksData[activeTrackIdx];
+      const totalDur = (Number.isFinite(audioPlayer.duration) && audioPlayer.duration > 0) ? audioPlayer.duration : t.dur;
+      const pct = totalDur > 0 ? Math.min(100, (trackElapsedSec / totalDur) * 100) : 0;
+
+      const labelEl = document.getElementById('vinyl-picture-label');
+      if (labelEl) {
+        labelEl.style.background = t.color;
+        labelEl.style.color = t.color === '#00dbff' ? '#1a1817' : '#ffffff';
+        labelEl.style.position = 'relative';
+        labelEl.style.overflow = 'hidden';
+        const safeCover = escapeAttr(t.coverSrc || '');
+        labelEl.innerHTML = `
+          ${safeCover ? `<img src="${safeCover}" alt="${escapeAttr(t.title)} cover" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;" onerror="this.style.display='none';" />` : ''}
+          <div style="position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; height:100%; background:rgba(0,0,0,0.28); padding:4px;">
+            <strong id="vinyl-label-title" style="font-size:10px; text-transform:uppercase; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,0.85); max-width:90%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${t.title}</strong>
+            <span id="vinyl-label-sub" style="font-family:var(--font-mono); font-size:6.5px; color:#f1ede4; text-shadow:0 1px 3px rgba(0,0,0,0.85); max-width:90%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${t.artist}</span>
+            <div style="width:9px; height:9px; border-radius:50%; background:#f1ede4; border:1.5px solid #1a1817; margin-top:4px;"></div>
+          </div>
+        `;
+      }
+      const badgeEl = document.getElementById('nowPlayingBadge');
+      if (badgeEl) {
+        badgeEl.style.background = t.color;
+        badgeEl.style.color = t.color === '#00dbff' ? '#1a1817' : '#ffffff';
+        badgeEl.style.position = 'relative';
+        badgeEl.style.overflow = 'hidden';
+        const safeCover = escapeAttr(t.coverSrc || '');
+        badgeEl.innerHTML = `
+          <span>${t.num}</span>
+          ${safeCover ? `<img src="${safeCover}" alt="${escapeAttr(t.title)} cover" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';" />` : ''}
+        `;
+      }
+
+      const vTitle = document.getElementById('vinyl-label-title');
+      const vSub = document.getElementById('vinyl-label-sub');
+      const npTag = document.getElementById('nowPlayingTag');
+      const npTitle = document.getElementById('nowPlayingTitle');
+      const npArtist = document.getElementById('nowPlayingArtist');
+      const totalEl = document.getElementById('totalTimeText');
+      const elapsedEl = document.getElementById('elapsedTimeText');
+      const scrubFill = document.getElementById('scrubFillBar');
+
+      if (vTitle) vTitle.textContent = t.title;
+      if (vSub) vSub.textContent = t.artist;
+      if (npTag) npTag.textContent = t.tag;
+      if (npTitle) npTitle.textContent = t.title;
+      if (npArtist) npArtist.textContent = t.artist;
+      if (totalEl) totalEl.textContent = formatTimeSec(totalDur);
+      if (elapsedEl) elapsedEl.textContent = formatTimeSec(trackElapsedSec);
+      if (scrubFill) scrubFill.style.width = `${pct}%`;
+
+      document.querySelectorAll('.cd-disc-card').forEach((card, i) => {
+        card.classList.toggle('selected', i === activeTrackIdx);
+      });
+    }
+
+    function setTurntableSpin(playState) {
+      isSpinning = playState;
+      if (vinylDisc) vinylDisc.classList.toggle('spinning', isSpinning);
+      if (sTonearm) sTonearm.classList.toggle('playing', isSpinning);
+      if (deckLedDot) deckLedDot.style.background = isSpinning ? '#22c55e' : '#ef4444';
+      if (turntableStatePill) {
+        turntableStatePill.textContent = isSpinning ? `SPINNING · #${tracksData[activeTrackIdx].num}` : 'STANDBY';
+        turntableStatePill.style.background = isSpinning ? '#00dbff' : '#e7e2d8';
+        turntableStatePill.style.color = '#1a1817';
+      }
+      if (playPauseTrackBtn) playPauseTrackBtn.textContent = isSpinning ? '❚❚' : '▶';
+
+      if (isSpinning) {
+        loadActiveTrackSource();
+        audioPlayer.play().catch(() => {
+          showToast(`Missing file: ${tracksData[activeTrackIdx].src}`);
+          setTurntableSpin(false);
+        });
+      } else {
+        audioPlayer.pause();
+      }
+    }
+
+    audioPlayer.addEventListener('loadedmetadata', syncTrackUI);
+    audioPlayer.addEventListener('timeupdate', () => {
+      trackElapsedSec = audioPlayer.currentTime;
+      syncTrackUI();
+    });
+    audioPlayer.addEventListener('ended', () => {
+      activeTrackIdx = (activeTrackIdx + 1) % tracksData.length;
+      trackElapsedSec = 0;
+      loadActiveTrackSource();
+      syncTrackUI();
+      if (isSpinning) audioPlayer.play().catch(() => setTurntableSpin(false));
+    });
+    audioPlayer.addEventListener('error', () => {
+      if (isSpinning) {
+        showToast(`Could not load ${tracksData[activeTrackIdx].src}`);
+        setTurntableSpin(false);
+      }
+    });
+
+    if (cdRackGrid) {
+      tracksData.forEach((t, idx) => {
+        const cd = document.createElement('button');
+        cd.className = 'cd-disc-card' + (idx === 0 ? ' selected' : '');
+        const safeCover = escapeAttr(t.coverSrc || '');
+        cd.innerHTML = `
+          <div style="position:relative; width:42px; height:42px; border-radius:50%; background:conic-gradient(from 45deg, ${t.color}, #e5e7eb, ${t.color}, #9ca3af, ${t.color}); border:1.5px solid rgba(0,0,0,0.2); display:flex; align-items:center; justify-content:center; overflow:hidden;">
+            ${safeCover ? `<img src="${safeCover}" alt="${escapeAttr(t.title)} cover" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';" />` : ''}
+            <div style="position:relative; z-index:2; width:12px; height:12px; border-radius:50%; background:#f5f2eb; border:1px solid rgba(0,0,0,0.3);"></div>
+          </div>
+          <span style="font-family:var(--font-mono); font-size:9px; font-weight:800; color:var(--ink); max-width:64px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${t.title}</span>
+        `;
+        cd.addEventListener('click', () => {
+          activeTrackIdx = idx;
+          trackElapsedSec = 0;
+          loadActiveTrackSource();
+          audioPlayer.currentTime = 0;
+          syncTrackUI();
+          setTurntableSpin(true);
+        });
+        cdRackGrid.appendChild(cd);
+      });
+    }
+
+    const deckPowerBtn = document.getElementById('deckPowerBtn');
+    const prevTrackBtn = document.getElementById('prevTrackBtn');
+    const nextTrackBtn = document.getElementById('nextTrackBtn');
+    const scrubTrackBar = document.getElementById('scrubTrackBar');
+
+    if (deckPowerBtn) deckPowerBtn.addEventListener('click', () => setTurntableSpin(!isSpinning));
+    if (playPauseTrackBtn) playPauseTrackBtn.addEventListener('click', () => setTurntableSpin(!isSpinning));
+    if (prevTrackBtn) {
+      prevTrackBtn.addEventListener('click', () => {
+        activeTrackIdx = (activeTrackIdx - 1 + tracksData.length) % tracksData.length;
+        trackElapsedSec = 0;
+        loadActiveTrackSource();
+        audioPlayer.currentTime = 0;
+        syncTrackUI();
+        if (isSpinning) audioPlayer.play().catch(() => setTurntableSpin(false));
+      });
+    }
+    if (nextTrackBtn) {
+      nextTrackBtn.addEventListener('click', () => {
+        activeTrackIdx = (activeTrackIdx + 1) % tracksData.length;
+        trackElapsedSec = 0;
+        loadActiveTrackSource();
+        audioPlayer.currentTime = 0;
+        syncTrackUI();
+        if (isSpinning) audioPlayer.play().catch(() => setTurntableSpin(false));
+      });
+    }
+    if (scrubTrackBar) {
+      scrubTrackBar.addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const ratio = clamp01((e.clientX - rect.left) / rect.width);
+        const totalDur = (Number.isFinite(audioPlayer.duration) && audioPlayer.duration > 0) ? audioPlayer.duration : tracksData[activeTrackIdx].dur;
+        trackElapsedSec = ratio * totalDur;
+        if (Number.isFinite(audioPlayer.duration) && audioPlayer.duration > 0) {
+          audioPlayer.currentTime = trackElapsedSec;
+        }
+        syncTrackUI();
+      });
+    }
+
+    loadActiveTrackSource();
+    syncTrackUI();
+
+    // -------------------------------------------------------------------------
+    // 5. TEN CHAPTERS. ONE CONTINUOUS STORY. (10-CHAPTER 3D FLIPBOOK)
+    // -------------------------------------------------------------------------
+    const flipbookHeaderWordmark = document.getElementById('flipbookHeaderWordmark');
+    if (flipbookHeaderWordmark) {
+      flipbookHeaderWordmark.innerHTML = renderBubbleWordmarkSVG(['My Life'], '#1a1817', '#00dbff', 760);
+    }
+
+    const chaptersData = [
+      { num: '01', coverSrc: 'chapter/01.png', title: 'Looking Ahead', tag: 'OUTDOORS · QUIET REFLECTION', body: 'A moment under the open sky, thinking through the next problem to solve. Between 5+ years of building on the web and preparing for a future in medicine, curiosity always keeps me looking up.', badge: 'CHAPTER 01' },
+      { num: '02', coverSrc: 'chapter/02.png', title: 'Father & Me', tag: 'FAMILY ALBUM · OPEN SKIES', body: 'Out with my father under wide open skies. Having their constant support has been the foundation behind every milestone—from my early coding days to clearing NEET 2025.', badge: 'CHAPTER 02' },
+      { num: '03', coverSrc: 'chapter/03.png', title: 'With Mom by the Sea', tag: 'COASTLINE · FAMILY MEMORY', body: 'A calm evening by the ocean with my mother. Her encouragement has carried me through intensive Class 12th PCB boards, late-night debugging, and every new chapter since.', badge: 'CHAPTER 03' },
+      { num: '04', coverSrc: 'chapter/04.png', title: 'Where It All Began', tag: 'CHILDHOOD · WITH MY FATHER', body: 'A throwback with my father lifting me up as a baby. Long before I wrote my first line of HTML, JavaScript, or Python in March 2020, he was already pushing me to aim higher.', badge: 'CHAPTER 04' },
+      { num: '05', coverSrc: 'chapter/05.png', title: 'Always in Transit', tag: 'FLIGHT · WINDOW SEAT', body: 'Window-seat thoughts at 30,000 feet. Moving between Patna, college life, and new opportunities in AI & ML with IIT Patna has taught me to stay adaptable and keep building from anywhere.', badge: 'CHAPTER 05' },
+      { num: '06', coverSrc: 'chapter/06.png', title: 'Squad 05 · Lab Days', tag: 'MEDICAL LAB · TEAMWORK', body: 'Gloves on, marked 05*, alongside teammates in the lab. After clearing NEET 2025, stepping into the clinical and medical side has brought the same thrill of teamwork I loved in coding.', badge: 'CHAPTER 06' },
+      { num: '07', coverSrc: 'chapter/07.png', title: 'Brother & Me', tag: 'FAMILY · SUNNY AFTERNOON', body: 'Spending a sunny afternoon out with my brother. No matter how packed the schedule gets with medicine, web development, and AI/ML, family time always resets the perspective.', badge: 'CHAPTER 07' },
+      { num: '08', coverSrc: 'chapter/08.png', title: 'By the Waves', tag: 'BEACH · UNPLUGGED', body: 'Stepping away from VS Code, GitHub, and textbooks to catch the sea breeze. Recharging outdoors is where half my best interface and product ideas actually show up.', badge: 'CHAPTER 08' },
+      { num: '09', coverSrc: 'chapter/09.png', title: 'Field Visit Notes', tag: 'WHITE COAT · COMMUNITY WORK', body: 'In the white coat, taking notes on a community visit—a proud moment living the Future Doctor side of my journey while continuing to grow as a developer and AI/ML learner.', badge: 'CHAPTER 09' },
+      { num: '10', coverSrc: 'chapter/10.png', title: 'Three Generations', tag: 'FAMILY ARCHIVE · GRANDFATHER, FATHER & ME', body: 'Sitting with my grandfather and father back when I was a baby. Three generations in one frame—a reminder of the roots, values, and quiet determination I carry into everything I build.', badge: 'CHAPTER 10' }
+    ];
+
+    let activeChapterIdx = 0;
+    const bookLeafLeft = document.getElementById('bookLeafLeft');
+    const bookLeafRight = document.getElementById('bookLeafRight');
+    const bookDotsRow = document.getElementById('bookDotsRow');
+    const bookPageCounter = document.getElementById('bookPageCounter');
+
+    function renderFlipbookSpread() {
+      const ch = chaptersData[activeChapterIdx];
+      const safeCover = escapeAttr(ch.coverSrc || '');
+      if (bookLeafLeft) {
+        bookLeafLeft.innerHTML = `
+          <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10px; color:var(--ink-soft);">
+            <span>ADITYA KUMAR</span>
+            <span>${ch.badge}</span>
+          </div>
+          <div style="border:1.5px solid rgba(26,24,23,0.16); border-radius:16px; padding:26px 20px; text-align:center; background:#f4f0e6; margin:auto 0;">
+            <span style="font-family:var(--font-script); font-size:28px; color:var(--cyan-deep); display:block;">#${ch.num}</span>
+            <strong style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.16em; color:var(--ink);">${ch.badge}</strong>
+          </div>
+          <div>
+            <h3 style="margin:0 0 8px; font-size:22px; font-weight:800;">${ch.title}</h3>
+            <p style="margin:0 0 14px; font-size:13.5px; line-height:1.6; color:var(--ink-soft);">${ch.body}</p>
+            <div style="padding-top:10px; border-top:1px solid rgba(26,24,23,0.1); display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9.5px; color:var(--ink-soft);">
+              <span>${ch.tag}</span>
+              <span>← CLICK LEFT PAGE</span>
+            </div>
+          </div>
+        `;
+      }
+
+      if (bookLeafRight) {
+        bookLeafRight.innerHTML = `
+          <div style="flex:1; min-height:360px; border-radius:16px; background:linear-gradient(145deg, #24201e, #141210); color:#f1ede4; padding:24px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden;">
+            ${safeCover ? `<img src="${safeCover}" alt="${escapeAttr(ch.title)}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;" onerror="this.style.display='none';" />` : ''}
+            <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.08) 45%, rgba(0,0,0,0.78) 100%); z-index:1; pointer-events:none;"></div>
+            <div style="position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-family:var(--font-mono); font-size:10px; color:var(--cyan); font-weight:800;">ARCHIVE PLATE ${ch.num}</span>
+              <span style="font-family:var(--font-mono); font-size:10px; opacity:0.85;">2026</span>
+            </div>
+            <div style="position:relative; z-index:2; margin-top:auto; padding-bottom:10px; text-align:left;">
+              <div style="font-family:var(--font-script); font-size:28px; color:#ffffff; text-shadow:0 2px 8px rgba(0,0,0,0.65);">${ch.title}</div>
+            </div>
+            <div style="position:relative; z-index:2; display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9.5px; opacity:0.85;">
+              <span>A WORK IN PROGRESS</span>
+              <span>CLICK RIGHT PAGE →</span>
+            </div>
+          </div>
+        `;
+      }
+
+      if (bookPageCounter) bookPageCounter.textContent = `${ch.num} / 10`;
+      if (bookDotsRow) {
+        bookDotsRow.innerHTML = chaptersData.map((_, i) => `
+          <button data-ch="${i}" style="width:${i === activeChapterIdx ? '20px' : '7px'}; height:7px; border-radius:99px; border:none; background:${i === activeChapterIdx ? '#1a1817' : 'rgba(26,24,23,0.35)'}; cursor:pointer; transition:all 0.25s ease;"></button>
+        `).join('');
+        bookDotsRow.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => turnBookTo(Number(btn.dataset.ch)));
+        });
+      }
+    }
+
+    function turnBookTo(nextIdx) {
+      const target = (nextIdx + chaptersData.length) % chaptersData.length;
+      if (target === activeChapterIdx) return;
+      if (bookLeafRight) bookLeafRight.classList.add('turning');
+      playClickTone(360, 0.05);
+      setTimeout(() => {
+        activeChapterIdx = target;
+        renderFlipbookSpread();
+        if (bookLeafRight) bookLeafRight.classList.remove('turning');
+      }, 240);
+    }
+
+    if (bookLeafLeft) bookLeafLeft.addEventListener('click', () => turnBookTo(activeChapterIdx - 1));
+    if (bookLeafRight) bookLeafRight.addEventListener('click', () => turnBookTo(activeChapterIdx + 1));
+    const bookPrevBtn = document.getElementById('bookPrevBtn');
+    const bookNextBtn = document.getElementById('bookNextBtn');
+    if (bookPrevBtn) bookPrevBtn.addEventListener('click', () => turnBookTo(activeChapterIdx - 1));
+    if (bookNextBtn) bookNextBtn.addEventListener('click', () => turnBookTo(activeChapterIdx + 1));
+    renderFlipbookSpread();
+
+    // -------------------------------------------------------------------------
+    // 6. TRUE VOLUMETRIC 3D HANDHELD PAGER MODEL ("Get in touch")
+    // -------------------------------------------------------------------------
+    const pager3dArena = document.getElementById('pager3dArena');
+    const handheldPager3d = document.getElementById('handheldPager3d');
+    const pagerGlareLayer = document.getElementById('pagerGlareLayer');
+    const pagerShadowFloor = document.getElementById('pagerShadowFloor');
+    const pagerResetViewBtn = document.getElementById('pagerResetViewBtn');
+    const pagerFlipBackBtn = document.getElementById('pagerFlipBackBtn');
+    const cableTogglePill = document.getElementById('cableTogglePill');
+    const usbPlug3d = document.getElementById('usbPlug3d');
+    const cablePortAnchor = document.getElementById('cablePortAnchor');
+    const contactSectionEl = document.getElementById('contact-section');
+    const cableShadowPath = document.getElementById('cableShadowPath');
+    const cableOuterPath = document.getElementById('cableOuterPath');
+    const cableMainPath = document.getElementById('cableMainPath');
+    const cableBraidPath = document.getElementById('cableBraidPath');
+    const screenOffView = document.getElementById('screenOffView');
+    const screenBootView = document.getElementById('screenBootView');
+    const screenActiveView = document.getElementById('screenActiveView');
+    const pagerStatusLed = document.getElementById('pagerStatusLed');
+    const jogWheelBtn = document.getElementById('jogWheelBtn');
+
+    let isCablePlugged = false;
+    let bootTimeout = null;
+    let pagerScreenMode = 0;
+    let dialAngle = 0;
+
+    // 3D Orbit State (drag with mouse or touch + reset / flip-to-back)
+    let rotX = 6;
+    let rotY = -18;
+    let isDraggingPager = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let startRotX = rotX;
+    let startRotY = rotY;
+    let showingBack = false;
+
+    // Cable spring physics state for live sway & button wiggle impulse
+    let cableImpulse = 0;
+    let cableImpulseVel = 0;
+    let cableSwayX = 0;
+    let lastAnchorX = null;
+
+    function triggerCableImpulse(strength = 18) {
+      cableImpulseVel += (Math.random() > 0.5 ? 1 : -1) * strength;
+    }
+
+    function updateDynamicCableFrame() {
+      if (contactSectionEl && cablePortAnchor && cableMainPath && cableOuterPath && cableShadowPath && cableBraidPath) {
+        const sRect = contactSectionEl.getBoundingClientRect();
+        const aRect = cablePortAnchor.getBoundingClientRect();
+
+        const startX = (aRect.left + aRect.width * 0.5) - sRect.left;
+        const startY = (aRect.top + aRect.height * 0.5) - sRect.top;
+
+        if (lastAnchorX !== null) {
+          const dx = startX - lastAnchorX;
+          cableImpulseVel += Math.max(-22, Math.min(22, -dx * 0.65));
+        }
+        lastAnchorX = startX;
+
+        // Damped spring integration for realistic braided cord flex
+        const springK = 0.11;
+        const damping = 0.82;
+        cableImpulseVel += (-cableImpulse * springK);
+        cableImpulseVel *= damping;
+        cableImpulse += cableImpulseVel;
+
+        const targetSway = rotY * 0.95 + cableImpulse;
+        cableSwayX += (targetSway - cableSwayX) * 0.18;
+
+        const endX = sRect.width * 0.5;
+        const endY = sRect.height + 16;
+        const slack = Math.max(40, (endY - startY) * 0.52);
+
+        const cp1X = startX + cableSwayX * 0.55;
+        const cp1Y = startY + slack * 0.72;
+        const cp2X = endX - cableSwayX * 0.35;
+        const cp2Y = endY - slack * 0.55;
+
+        const d = `M ${startX.toFixed(1)} ${startY.toFixed(1)} C ${cp1X.toFixed(1)} ${cp1Y.toFixed(1)}, ${cp2X.toFixed(1)} ${cp2Y.toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`;
+        const dShadow = `M ${(startX + 4).toFixed(1)} ${(startY + 8).toFixed(1)} C ${(cp1X + 8).toFixed(1)} ${(cp1Y + 10).toFixed(1)}, ${(cp2X + 6).toFixed(1)} ${(cp2Y + 8).toFixed(1)}, ${(endX + 6).toFixed(1)} ${endY.toFixed(1)}`;
+
+        cableShadowPath.setAttribute('d', dShadow);
+        cableOuterPath.setAttribute('d', d);
+        cableMainPath.setAttribute('d', d);
+        cableBraidPath.setAttribute('d', d);
+      }
+      window.requestAnimationFrame(updateDynamicCableFrame);
+    }
+    window.requestAnimationFrame(updateDynamicCableFrame);
+
+    function applyPagerTransform(smooth = false) {
+      if (!handheldPager3d) return;
+      handheldPager3d.style.transition = smooth ? 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)' : 'transform 0.08s ease-out';
+      handheldPager3d.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      if (pagerGlareLayer) {
+        const gx = Math.max(10, Math.min(90, 50 + rotY * 1.1));
+        const gy = Math.max(10, Math.min(90, 45 - rotX * 1.2));
+        pagerGlareLayer.style.background = `radial-gradient(circle at ${gx}% ${gy}%, rgba(255,255,255,0.34), transparent 62%)`;
+      }
+      if (pagerShadowFloor) {
+        pagerShadowFloor.style.transform = `translateX(${rotY * 0.35}px) scaleX(${1 - Math.min(0.25, Math.abs(Math.sin((rotY * Math.PI) / 180)) * 0.18)})`;
+      }
+    }
+    applyPagerTransform(false);
+
+    if (pager3dArena && handheldPager3d) {
+      const startDrag = (clientX, clientY, target) => {
+        if (target && target.closest('button, a, #copyEmailRow, #copyPhoneRow, #usbPlug3d')) return;
+        isDraggingPager = true;
+        dragStartX = clientX;
+        dragStartY = clientY;
+        startRotX = rotX;
+        startRotY = rotY;
+      };
+      const moveDrag = (clientX, clientY) => {
+        if (!isDraggingPager) return;
+        const dx = clientX - dragStartX;
+        const dy = clientY - dragStartY;
+        rotY = startRotY + dx * 0.55;
+        rotX = Math.max(-45, Math.min(45, startRotX - dy * 0.45));
+        showingBack = Math.abs(((rotY % 360) + 540) % 360 - 180) < 90;
+        applyPagerTransform(false);
+      };
+      const endDrag = () => {
+        isDraggingPager = false;
+      };
+
+      pager3dArena.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY, e.target));
+      window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+      window.addEventListener('mouseup', endDrag);
+
+      pager3dArena.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY, e.target);
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (isDraggingPager && e.touches.length === 1) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      window.addEventListener('touchend', endDrag);
+    }
+
+    if (pagerResetViewBtn) {
+      pagerResetViewBtn.addEventListener('click', () => {
+        rotX = 6;
+        rotY = -18;
+        showingBack = false;
+        applyPagerTransform(true);
+        triggerCableImpulse(20);
+        playClickTone(520, 0.04);
+      });
+    }
+
+    if (pagerFlipBackBtn) {
+      pagerFlipBackBtn.addEventListener('click', () => {
+        showingBack = !showingBack;
+        rotX = 4;
+        rotY = showingBack ? 168 : -18;
+        pagerFlipBackBtn.textContent = showingBack ? '⇄ View Front' : '⇄ Inspect Back';
+        applyPagerTransform(true);
+        triggerCableImpulse(28);
+        playClickTone(showingBack ? 460 : 620, 0.05);
+      });
+    }
+
+    function renderPagerOledMode() {
+      const titleEl = document.getElementById('oledViewTitle');
+      const bodyEl = document.getElementById('oledViewBody');
+      if (!titleEl || !bodyEl) return;
+
+      if (pagerScreenMode === 0) {
+        titleEl.textContent = 'DIRECT CONTACT CARD';
+        bodyEl.innerHTML = `
+          <div id="copyEmailRow" style="background:rgba(0,219,255,0.16); border:1px solid rgba(0,219,255,0.45); border-radius:8px; padding:6px 9px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <span style="font-family:var(--font-mono); font-size:7.5px; color:#66eaff; display:block;">EMAIL (TAP TO COPY)</span>
+              <strong style="font-family:var(--font-mono); font-size:10px; color:#fff;">adityakr2505@gmail.com.com</strong>
+            </div>
+            <span style="font-size:11px;">⧉</span>
+          </div>
+         </div>
+        `;
+        document.getElementById('copyEmailRow').addEventListener('click', () => copyTextFallback('adityakr2505@gmail.com.com', 'Copied email: adityakr2505@gmail.com.com'));
+        document.getElementById('copyPhoneRow').addEventListener('click', () => copyTextFallback('7828582367', 'Copied phone: 7828582367'));
+      } else if (pagerScreenMode === 1) {
+        titleEl.textContent = 'SOCIAL & CODE PROFILES';
+        bodyEl.innerHTML = `
+          <a href="https://www.instagram.com/aditya_6002_kumar?avpt=ejVtYzcwcjJoZ2cw" target="_blank" rel="noopener" style="text-decoration:none; background:rgba(255,255,255,0.08); border-radius:7px; padding:6px 9px; display:flex; justify-content:space-between; color:#fff; font-family:var(--font-mono); font-size:10px;">
+            <span>INSTAGRAM · @aditya_6002_kumar</span><span>↗</span>
+          </a>
+          <a href="https://github.com/MirageHBA" target="_blank" rel="noopener" style="text-decoration:none; background:rgba(255,255,255,0.08); border-radius:7px; padding:6px 9px; display:flex; justify-content:space-between; color:#fff; font-family:var(--font-mono); font-size:10px;">
+            <span>GITHUB · MirageHBA</span><span>↗</span>
+          </a>
+        `;
+      } else {
+        titleEl.textContent = 'AVAILABILITY & LOCATION';
+        bodyEl.innerHTML = `
+          <div style="background:rgba(52,211,153,0.12); border:1px solid rgba(52,211,153,0.35); border-radius:8px; padding:8px 10px; font-family:var(--font-mono); font-size:10px; line-height:1.45;">
+            <strong style="color:#6ee7b7; display:block; margin-bottom:2px;">● OPEN FOR FREELANCE &amp; COLLABS</strong>
+            <span style="color:rgba(255,255,255,0.85);">Product Engineering, UI/UX Systems &amp; AI Prototypes · India (IST)</span>
+          </div>
+        `;
+      }
+    }
+
+    function togglePagerCable() {
+      isCablePlugged = !isCablePlugged;
+      clearTimeout(bootTimeout);
+      playClickTone(isCablePlugged ? 680 : 320, 0.06);
+      triggerCableImpulse(isCablePlugged ? 26 : -22);
+
+      if (isCablePlugged) {
+        if (usbPlug3d) usbPlug3d.classList.add('plugged');
+        if (cableTogglePill) {
+          cableTogglePill.textContent = '✕ Unplug Cable';
+          cableTogglePill.classList.add('is-plugged');
+        }
+        if (pagerStatusLed) {
+          pagerStatusLed.style.background = '#22c55e';
+          pagerStatusLed.style.boxShadow = '0 0 8px #22c55e';
+        }
+        if (screenOffView) screenOffView.style.display = 'none';
+        if (screenActiveView) screenActiveView.style.display = 'none';
+        if (screenBootView) screenBootView.style.display = 'flex';
+
+        bootTimeout = setTimeout(() => {
+          if (!isCablePlugged) return;
+          if (screenBootView) screenBootView.style.display = 'none';
+          if (screenActiveView) screenActiveView.style.display = 'flex';
+          renderPagerOledMode();
+        }, 850);
+      } else {
+        if (usbPlug3d) usbPlug3d.classList.remove('plugged');
+        if (cableTogglePill) {
+          cableTogglePill.textContent = '⚡ Plug In Cable';
+          cableTogglePill.classList.remove('is-plugged');
+        }
+        if (pagerStatusLed) {
+          pagerStatusLed.style.background = 'rgba(26,24,23,0.45)';
+          pagerStatusLed.style.boxShadow = 'none';
+        }
+        if (screenBootView) screenBootView.style.display = 'none';
+        if (screenActiveView) screenActiveView.style.display = 'none';
+        if (screenOffView) screenOffView.style.display = 'flex';
+      }
+    }
+
+    function cyclePagerMode(delta) {
+      if (!isCablePlugged) {
+        togglePagerCable();
+        return;
+      }
+      pagerScreenMode = (pagerScreenMode + delta + 3) % 3;
+      dialAngle += delta * 60;
+      if (jogWheelBtn) jogWheelBtn.style.transform = `rotate(${dialAngle}deg)`;
+      triggerCableImpulse(delta * 14);
+      playClickTone(540, 0.03);
+      renderPagerOledMode();
+    }
+
+    if (cableTogglePill) cableTogglePill.addEventListener('click', togglePagerCable);
+    if (usbPlug3d) usbPlug3d.addEventListener('click', togglePagerCable);
+    const keyPrevBtn = document.getElementById('keyPrevBtn');
+    const keyNextBtn = document.getElementById('keyNextBtn');
+    const keyPowerCopyBtn = document.getElementById('keyPowerCopyBtn');
+    if (keyPrevBtn) keyPrevBtn.addEventListener('click', () => cyclePagerMode(-1));
+    if (keyNextBtn) keyNextBtn.addEventListener('click', () => cyclePagerMode(1));
+    if (jogWheelBtn) jogWheelBtn.addEventListener('click', () => cyclePagerMode(1));
+    if (keyPowerCopyBtn) {
+      keyPowerCopyBtn.addEventListener('click', () => {
+        copyTextFallback('adityakr2505@gmail.com.com', 'Copied email: adityakr2505@gmail.com.com');
+        triggerCableImpulse(16);
+        playClickTone(760, 0.05);
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. DOT-WRITTEN "ADITYA" SIGNATURE + 60FPS SCROLL ENGINE
+    // -------------------------------------------------------------------------
+    const heroRunway = document.getElementById('hero-runway');
+    const dotSign = document.getElementById('dotSign');
+    const adityaWriteStage = document.getElementById('aditya-write-stage');
+    const adityaSvg = document.getElementById('adityaPortraitSvg');
+    const sigPath = document.getElementById('adityaSignature');
+    const dotPath = document.getElementById('adityaSignDot');
+    const crossPath = document.getElementById('adityaSignCross');
+    const topFixedHeader = document.getElementById('topFixedHeader');
+    const tornHorizonWrap = document.getElementById('torn-horizon-wrap');
+
+    const sigLen = sigPath ? sigPath.getTotalLength() : 0;
+    const dotLen = dotPath ? dotPath.getTotalLength() : 0;
+    const crossLen = crossPath ? crossPath.getTotalLength() : 0;
+
+    if (sigPath) {
+      sigPath.style.strokeDasharray = `${sigLen}`;
+      sigPath.style.strokeDashoffset = `${sigLen}`;
+    }
+    if (dotPath) {
+      dotPath.style.strokeDasharray = `${dotLen}`;
+      dotPath.style.strokeDashoffset = `${dotLen}`;
+    }
+    if (crossPath) {
+      crossPath.style.strokeDasharray = `${crossLen}`;
+      crossPath.style.strokeDashoffset = `${crossLen}`;
+    }
+
+    let cursiveWriteStartTime = null;
+    const cursiveWriteDurationMs = 2200;
+    let lastNibScreenPos = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5 };
+
+    function toViewport(pt) {
+      if (!adityaSvg) return lastNibScreenPos;
+      try {
+        const ctm = adityaSvg.getScreenCTM();
+        if (ctm) {
+          const p = adityaSvg.createSVGPoint();
+          p.x = pt.x;
+          p.y = pt.y;
+          const s = p.matrixTransform(ctm);
+          return { x: s.x, y: s.y };
+        }
+      } catch (e) {}
+      return lastNibScreenPos;
+    }
+
+    function renderSignatureFrame(progress01) {
+      const p = clamp01(progress01);
+      if (!sigPath) return lastNibScreenPos;
+      let pt = sigPath.getPointAtLength(0);
+
+      if (p <= 0.78) {
+        const d = (p / 0.78) * sigLen;
+        sigPath.style.strokeDashoffset = `${sigLen - d}`;
+        if (dotPath) dotPath.style.strokeDashoffset = `${dotLen}`;
+        if (crossPath) crossPath.style.strokeDashoffset = `${crossLen}`;
+        pt = sigPath.getPointAtLength(d);
+      } else if (p <= 0.86) {
+        sigPath.style.strokeDashoffset = '0';
+        if (dotPath) {
+          const d = ((p - 0.78) / 0.08) * dotLen;
+          dotPath.style.strokeDashoffset = `${dotLen - d}`;
+          pt = dotPath.getPointAtLength(d);
+        }
+        if (crossPath) crossPath.style.strokeDashoffset = `${crossLen}`;
+      } else {
+        sigPath.style.strokeDashoffset = '0';
+        if (dotPath) dotPath.style.strokeDashoffset = '0';
+        if (crossPath) {
+          const d = ((p - 0.86) / 0.14) * crossLen;
+          crossPath.style.strokeDashoffset = `${crossLen - d}`;
+          pt = crossPath.getPointAtLength(d);
+        }
+      }
+
+      lastNibScreenPos = toViewport(pt);
+      return lastNibScreenPos;
+    }
+
+    if (dotSign) {
+      dotSign.addEventListener('click', () => {
+        if ((window.scrollY || 0) < 60) {
+          cursiveWriteStartTime = performance.now();
+          playClickTone(660, 0.045);
+        }
+      });
+    }
+
+    let targetScrollY = window.scrollY || 0;
+    let currentScrollY = targetScrollY;
+    window.addEventListener('scroll', () => {
+      targetScrollY = window.scrollY || window.pageYOffset;
+    }, { passive: true });
+
+    function tickScrollEngine(now) {
+      if (cursiveWriteStartTime === null) cursiveWriteStartTime = now;
+      const rawWriteT = clamp01((now - cursiveWriteStartTime) / cursiveWriteDurationMs);
+      const writeEase = rawWriteT < 0.5
+        ? 2 * rawWriteT * rawWriteT
+        : 1 - Math.pow(-2 * rawWriteT + 2, 2) / 2;
+
+      currentScrollY += (targetScrollY - currentScrollY) * 0.16;
+      if (Math.abs(targetScrollY - currentScrollY) < 0.25) currentScrollY = targetScrollY;
+
+      const vh = window.innerHeight;
+      const vw = window.innerWidth;
+      const heroMaxScroll = heroRunway ? Math.max(1, heroRunway.offsetHeight - vh) : 1;
+      const hp = clamp01(currentScrollY / heroMaxScroll);
+      const jStart = journeyRunway ? journeyRunway.offsetTop + 78 : 0;
+
+      const effectiveWriteP = Math.max(writeEase, clamp01(hp / 0.04));
+      const nibPos = renderSignatureFrame(effectiveWriteP);
+      const tailXPercent = (nibPos.x / Math.max(1, vw)) * 100;
+      const tailYPercent = (nibPos.y / Math.max(1, vh)) * 100;
+
+      if (hp < 0.08) {
+        applyHeroPersona(0);
+        if (dotSign) {
+          dotSign.style.opacity = '1';
+          dotSign.style.left = `${tailXPercent}%`;
+          dotSign.style.top = `${tailYPercent}%`;
+        }
+        const writeFade = clamp01(1 - Math.max(0, hp - 0.025) / 0.055);
+        if (adityaWriteStage) {
+          adityaWriteStage.style.opacity = String(writeFade);
+          adityaWriteStage.style.transform = `translate(-50%, calc(-52% - ${(1 - writeFade) * 18}px)) scale(${1 - (1 - writeFade) * 0.04})`;
+        }
+        if (topFixedHeader) {
+          topFixedHeader.style.opacity = '0';
+          topFixedHeader.style.pointerEvents = 'none';
+        }
+        if (personaTagEl) personaTagEl.style.opacity = '0';
+        if (inkblotMask) inkblotMask.style.clipPath = 'inset(0 100% 0 0)';
+        if (mascotHolder) {
+          mascotHolder.style.opacity = '0';
+          mascotHolder.style.transform = 'translateX(-50%) translateY(44px) scale(0.15)';
+        }
+        if (tornHorizonWrap) tornHorizonWrap.style.transform = 'translateY(105%)';
+      } else if (hp < 0.16) {
+        applyHeroPersona(0);
+        const t = (hp - 0.08) / 0.08;
+        if (dotSign) {
+          dotSign.style.opacity = '1';
+          dotSign.style.left = `${tailXPercent + (6 - tailXPercent) * t}%`;
+          dotSign.style.top = `${tailYPercent + (34 - tailYPercent) * t}%`;
+        }
+        if (adityaWriteStage) adityaWriteStage.style.opacity = '0';
+        if (topFixedHeader) {
+          topFixedHeader.style.opacity = '0';
+          topFixedHeader.style.pointerEvents = 'none';
+        }
+        if (personaTagEl) personaTagEl.style.opacity = '0';
+        if (inkblotMask) inkblotMask.style.clipPath = 'inset(0 100% 0 0)';
+        if (mascotHolder) mascotHolder.style.opacity = '0';
+        if (tornHorizonWrap) tornHorizonWrap.style.transform = 'translateY(105%)';
+      } else if (hp < 0.34) {
+        applyHeroPersona(0);
+        const t = (hp - 0.16) / 0.18;
+        if (dotSign) {
+          dotSign.style.opacity = '1';
+          dotSign.style.left = `${6 + t * 88}%`;
+          dotSign.style.top = '34%';
+        }
+        if (adityaWriteStage) adityaWriteStage.style.opacity = '0';
+        if (inkblotMask) inkblotMask.style.clipPath = `inset(0 ${(1 - t) * 100}% 0 0)`;
+        if (topFixedHeader) {
+          topFixedHeader.style.opacity = '0';
+          topFixedHeader.style.pointerEvents = 'none';
+        }
+        if (personaTagEl) personaTagEl.style.opacity = '0';
+        if (mascotHolder) mascotHolder.style.opacity = '0';
+        if (tornHorizonWrap) tornHorizonWrap.style.transform = 'translateY(105%)';
+      } else if (hp < 0.44) {
+        applyHeroPersona(0);
+        const t = (hp - 0.34) / 0.10;
+        if (dotSign) {
+          dotSign.style.opacity = String(1 - t);
+          dotSign.style.left = '94%';
+          dotSign.style.top = '34%';
+        }
+        if (adityaWriteStage) adityaWriteStage.style.opacity = '0';
+        if (inkblotMask) inkblotMask.style.clipPath = 'inset(0 0% 0 0)';
+        if (topFixedHeader) {
+          topFixedHeader.style.opacity = String(t);
+          topFixedHeader.style.pointerEvents = t > 0.3 ? 'auto' : 'none';
+        }
+        if (personaTagEl) personaTagEl.style.opacity = String(t);
+        if (mascotHolder) {
+          mascotHolder.style.opacity = String(t);
+          mascotHolder.style.transform = `translateX(-50%) translateY(${(1 - t) * 44}px) scale(${0.15 + t * 0.85})`;
+        }
+        if (tornHorizonWrap) tornHorizonWrap.style.transform = `translateY(${(1 - t) * 105}%)`;
+      } else {
+        if (dotSign) dotSign.style.opacity = '0';
+        if (adityaWriteStage) adityaWriteStage.style.opacity = '0';
+        if (inkblotMask) inkblotMask.style.clipPath = 'inset(0 0% 0 0)';
+        if (topFixedHeader) {
+          topFixedHeader.style.opacity = '1';
+          topFixedHeader.style.pointerEvents = 'auto';
+        }
+        if (personaTagEl) personaTagEl.style.opacity = '1';
+        if (mascotHolder) {
+          mascotHolder.style.opacity = '1';
+          mascotHolder.style.transform = 'translateX(-50%) translateY(0px) scale(1)';
+        }
+        if (tornHorizonWrap) tornHorizonWrap.style.transform = 'translateY(0%)';
+
+        const pNorm = (hp - 0.44) / 0.56;
+        const pIndex = Math.min(personas.length - 1, Math.floor(pNorm * personas.length));
+        applyHeroPersona(pIndex);
+      }
+
+      if (currentScrollY >= jStart - 40) {
+        if (topFixedHeader) {
+          topFixedHeader.style.opacity = '1';
+          topFixedHeader.style.pointerEvents = 'auto';
+        }
+        if (headerSignatureLink) headerSignatureLink.style.color = '#1a1817';
+        if (hairlineLeft) hairlineLeft.style.backgroundColor = 'rgba(26, 24, 23, 0.28)';
+        if (hairlineRight) hairlineRight.style.backgroundColor = 'rgba(26, 24, 23, 0.28)';
+      }
+
+      if (journeyRunway && journeyTrack) {
+        const jMax = Math.max(1, journeyRunway.offsetHeight - 78 - vh);
+        const jp = clamp01((currentScrollY - jStart) / jMax);
+        const maxShift = Math.max(0, journeyTrack.scrollWidth - window.innerWidth + 104);
+        journeyTrack.style.transform = `translate3d(${-jp * maxShift}px, 0, 0)`;
+
+        if (journeyScrubber) {
+          const activeIdx = Math.min(milestones.length - 1, Math.round(jp * (milestones.length - 1)));
+          journeyScrubber.querySelectorAll('.year-pill-btn').forEach((btn, i) => {
+            btn.classList.toggle('active', i === activeIdx);
+          });
+        }
+      }
+
+      window.requestAnimationFrame(tickScrollEngine);
+    }
+
+    window.requestAnimationFrame(tickScrollEngine);
+  </script>
+</body>
+</html>
