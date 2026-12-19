@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aditya Kumar's - Portfolio</title>
   <link rel="icon" href="https://i.ibb.co/39LxYDzF/20251210-1248-Cartoon-Beach-Selfie-remix-01kc3hwpahfj6b48232by3tmqg.png" />
   <style>
@@ -41,6 +41,11 @@
       background: var(--paper);
       overflow-x: clip;
       line-height: 1.5;
+      width: 100%;
+    }
+
+    button, a {
+      touch-action: manipulation;
     }
 
     /* Fine-Tooth Cotton-Rag Cardstock Speckle Overlay */
@@ -70,7 +75,7 @@
       left: 0;
       right: 0;
       z-index: 6000;
-      padding: 18px 24px 0;
+      padding: max(14px, env(safe-area-inset-top)) clamp(12px, 3vw, 24px) 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -88,24 +93,29 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: clamp(8px, 2vw, 14px);
       pointer-events: auto;
+      min-width: 0;
     }
 
     .header-hairline {
       height: 1px;
-      width: clamp(44px, 11vw, 150px);
+      width: clamp(20px, 10vw, 150px);
       background: rgba(26, 24, 23, 0.25);
       transition: background-color 0.35s ease;
+    }
+    @media (max-width: 480px) {
+      .header-hairline { width: clamp(14px, 6vw, 32px); }
     }
 
     .header-signature-link {
       font-family: var(--font-script);
-      font-size: clamp(22px, 2.5vw, 30px);
+      font-size: clamp(20px, 2.8vw, 30px);
       font-weight: 700;
       color: var(--ink);
       text-decoration: none;
       letter-spacing: 0.01em;
+      white-space: nowrap;
       transition: color 0.35s ease;
     }
 
@@ -114,7 +124,7 @@
       align-items: center;
       justify-content: flex-end;
       gap: 8px;
-      min-width: 90px;
+      min-width: 76px;
       pointer-events: auto;
     }
 
@@ -122,7 +132,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
       border: 1.5px solid rgba(26, 24, 23, 0.25);
       background: rgba(248, 245, 238, 0.88);
@@ -144,9 +154,9 @@
 
     .menu-popover {
       position: fixed;
-      top: 58px;
-      right: 24px;
-      width: 260px;
+      top: calc(max(14px, env(safe-area-inset-top)) + 44px);
+      right: clamp(12px, 3vw, 24px);
+      width: min(260px, calc(100vw - 24px));
       background: var(--paper-card);
       border: 1.5px solid rgba(26, 24, 23, 0.16);
       border-radius: 18px;
@@ -163,7 +173,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 11px;
       text-decoration: none;
       color: var(--ink);
@@ -185,12 +195,14 @@
     /* Toast Notification */
     .toast-pill {
       position: fixed;
-      bottom: 24px;
+      bottom: max(20px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%) translateY(18px);
       opacity: 0;
       pointer-events: none;
       z-index: 9600;
+      max-width: calc(100vw - 32px);
+      text-align: center;
       background: #1a1817;
       color: var(--paper);
       padding: 9px 18px;
@@ -220,6 +232,7 @@
       top: 0;
       width: 100%;
       height: 100vh;
+      height: 100dvh;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -260,7 +273,8 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -52%);
-      width: min(88vw, 520px);
+      width: min(90vw, 520px);
+      padding: 0 12px;
       z-index: 44;
       pointer-events: none;
       display: flex;
@@ -308,7 +322,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding: clamp(56px, 8vh, 84px) 20px clamp(160px, 22vh, 220px);
+      padding: clamp(58px, 9vh, 88px) clamp(12px, 3vw, 24px) clamp(140px, 22vh, 220px);
       user-select: none;
     }
 
@@ -325,10 +339,10 @@
 
     #persona-handwritten-tag {
       align-self: flex-start;
-      margin-left: clamp(5%, 12vw, 15%);
-      margin-bottom: -8px;
+      margin-left: clamp(2%, 10vw, 15%);
+      margin-bottom: -6px;
       font-family: var(--font-script);
-      font-size: clamp(20px, 2.2vw, 27px);
+      font-size: clamp(18px, 2.5vw, 27px);
       color: var(--ink-soft);
       opacity: 0;
       z-index: 28;
@@ -349,10 +363,10 @@
     /* Lower-Anchored Mascot Image */
     #mascot-sticker-holder {
       position: absolute;
-      bottom: clamp(48px, 6vh, 84px);
+      bottom: clamp(52px, 7vh, 88px);
       left: 50%;
       transform: translateX(-50%) translateY(44px) scale(0.15);
-      width: clamp(320px, 42vw, 520px);
+      width: clamp(250px, 42vw, 520px);
       z-index: 30;
       opacity: 0;
       pointer-events: none;
@@ -366,7 +380,7 @@
 
     .mascot-sticker-img {
       width: 100%;
-      max-height: clamp(340px, 48vh, 520px);
+      max-height: clamp(240px, 46vh, 520px);
       object-fit: contain;
       object-position: bottom center;
       display: block;
@@ -383,12 +397,15 @@
     }
 
     @media (max-width: 640px) {
+      #hero-center-stage {
+        padding-top: clamp(64px, 10vh, 84px);
+      }
       #mascot-sticker-holder {
-        width: clamp(280px, 84vw, 390px);
-        bottom: clamp(46px, 5.5vh, 72px);
+        width: clamp(220px, 74vw, 340px);
+        bottom: clamp(64px, 9vh, 88px);
       }
       .mascot-sticker-img {
-        max-height: clamp(300px, 42vh, 410px);
+        max-height: clamp(220px, 38vh, 360px);
       }
     }
 
@@ -404,7 +421,7 @@
     .torn-horizon-svg {
       display: block;
       width: 100%;
-      height: clamp(58px, 7.5vw, 88px);
+      height: clamp(44px, 7vw, 88px);
       filter: drop-shadow(0 -8px 16px rgba(26, 24, 23, 0.12));
     }
 
@@ -420,11 +437,11 @@
       width: 100%;
       background-color: var(--cyan);
       color: var(--ink);
-      padding: 10px 20px 18px;
+      padding: 8px 14px max(14px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       transition: background-color 0.36s ease, color 0.36s ease;
     }
 
@@ -433,16 +450,17 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 10px 22px;
+      gap: 6px 14px;
       font-family: var(--font-mono);
-      font-size: clamp(10.5px, 1.15vw, 12.5px);
+      font-size: clamp(9.5px, 1.15vw, 12.5px);
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
+      text-align: center;
     }
 
     .scroll-cue-micro {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 9.5px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       opacity: 0.72;
@@ -475,21 +493,22 @@
       top: 0;
       width: 100%;
       height: 100vh;
+      height: 100dvh;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 64px 0 18px;
+      padding: clamp(58px, 8vh, 72px) 0 max(16px, env(safe-area-inset-bottom));
       background-color: var(--cyan);
     }
 
     .journey-top-bar {
-      padding: 0 clamp(18px, 4vw, 52px);
+      padding: 0 clamp(16px, 4vw, 52px);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       z-index: 10;
     }
 
@@ -504,20 +523,25 @@
     #journey-horizontal-track {
       display: flex;
       align-items: center;
-      gap: 64px;
-      padding: 0 clamp(18px, 4vw, 52px);
+      gap: clamp(32px, 5vw, 64px);
+      padding: 0 clamp(16px, 4vw, 52px);
       will-change: transform;
     }
 
     .milestone-card {
       flex-shrink: 0;
-      width: clamp(290px, 29vw, 365px);
+      width: clamp(260px, 78vw, 365px);
       position: relative;
+    }
+    @media (min-width: 769px) {
+      .milestone-card {
+        width: clamp(290px, 32vw, 365px);
+      }
     }
 
     .ms-cursive-note {
       font-family: var(--font-script);
-      font-size: 20px;
+      font-size: clamp(18px, 2vw, 20px);
       color: rgba(26, 24, 23, 0.85);
       margin-bottom: 10px;
       display: flex;
@@ -544,7 +568,7 @@
 
     .ms-year-label {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       letter-spacing: 0.05em;
     }
@@ -559,7 +583,7 @@
     }
 
     .ms-heading {
-      font-size: clamp(20px, 2vw, 25px);
+      font-size: clamp(19px, 2vw, 25px);
       font-weight: 800;
       line-height: 1.2;
       margin: 0 0 8px;
@@ -567,19 +591,24 @@
     }
 
     .ms-body {
-      font-size: 13.5px;
+      font-size: clamp(12.5px, 1.3vw, 13.5px);
       line-height: 1.55;
       color: rgba(26, 24, 23, 0.88);
       margin: 0;
     }
 
     .journey-bottom-scrubber {
-      padding: 12px clamp(18px, 4vw, 52px) 0;
+      padding: 12px clamp(16px, 4vw, 52px) 0;
       border-top: 1px solid rgba(26, 24, 23, 0.22);
       display: flex;
       align-items: center;
       gap: 8px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .journey-bottom-scrubber::-webkit-scrollbar {
+      display: none;
     }
 
     .year-pill-btn {
@@ -590,7 +619,7 @@
       font-family: var(--font-mono);
       font-size: 10.5px;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -606,7 +635,7 @@
     .cyan-canvas-band {
       width: 100%;
       background-color: var(--cyan);
-      padding: clamp(26px, 4.5vw, 56px) clamp(16px, 4vw, 40px);
+      padding: clamp(22px, 4.5vw, 56px) clamp(12px, 3.5vw, 40px);
     }
 
     .cream-floating-card {
@@ -614,8 +643,8 @@
       margin: 0 auto;
       background-color: var(--paper);
       color: var(--ink);
-      border-radius: 26px;
-      padding: clamp(24px, 4vw, 46px);
+      border-radius: clamp(18px, 3vw, 26px);
+      padding: clamp(18px, 3.8vw, 46px);
       box-shadow: 0 28px 60px rgba(0, 30, 38, 0.22);
       border: 1px solid rgba(26, 24, 23, 0.12);
     }
@@ -625,37 +654,40 @@
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 14px;
-      padding-bottom: 20px;
+      gap: 12px;
+      padding-bottom: 18px;
       border-bottom: 1px solid rgba(26, 24, 23, 0.1);
     }
 
     .card-script-kicker {
       font-family: var(--font-script);
-      font-size: 24px;
+      font-size: clamp(20px, 2.5vw, 24px);
       color: var(--ink-soft);
       margin: 0 0 2px;
     }
 
     .card-status-pill {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: clamp(9px, 1vw, 10.5px);
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       background: rgba(26, 24, 23, 0.07);
       color: var(--ink-soft);
-      padding: 7px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
+      max-width: 100%;
     }
 
     /* =========================================================================
        CARD 1: INTERACTIVE 3D GAME ARCHIVE
        ========================================================================= */
     .archive-scroll-area {
-      margin-top: 28px;
+      margin-top: 22px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       padding-top: 22px;
+      padding-bottom: 6px;
       perspective: 1300px;
     }
 
@@ -798,14 +830,14 @@
        CARD 2: TOP-DOWN TURNTABLE & 15 CDs
        ========================================================================= */
     .turntable-layout {
-      margin-top: 26px;
+      margin-top: 22px;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 28px;
+      gap: 24px;
       align-items: center;
     }
     @media (min-width: 900px) {
-      .turntable-layout { grid-template-columns: 1.05fr 1fr; }
+      .turntable-layout { grid-template-columns: 1.05fr 1fr; gap: 28px; }
     }
 
     .technics-deck {
@@ -814,9 +846,9 @@
       max-width: 450px;
       margin: 0 auto;
       aspect-ratio: 1.18 / 1;
-      border-radius: 22px;
+      border-radius: clamp(16px, 3vw, 22px);
       background: linear-gradient(145deg, #33e2ff 0%, #0095b3 100%);
-      padding: 18px;
+      padding: clamp(12px, 2.5vw, 18px);
       box-shadow: 0 22px 38px rgba(0, 0, 0, 0.25), inset 0 2px 2px rgba(255, 255, 255, 0.55);
       border: 1.5px solid rgba(26, 24, 23, 0.24);
       user-select: none;
@@ -882,11 +914,30 @@
     }
     .s-tonearm.playing { transform: rotate(24deg); }
 
+    .now-playing-card {
+      background: var(--paper-card);
+      border-radius: 20px;
+      padding: clamp(16px, 2.5vw, 22px);
+      border: 1px solid rgba(26, 24, 23, 0.1);
+    }
+
     .cd-rack-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 9px;
       margin-top: 12px;
+    }
+    @media (max-width: 640px) {
+      .cd-rack-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+    }
+    @media (max-width: 480px) {
+      .cd-rack-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
     }
 
     .cd-disc-card {
@@ -899,6 +950,7 @@
       align-items: center;
       gap: 6px;
       cursor: pointer;
+      min-width: 0;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .cd-disc-card:hover { transform: translateY(-2px); }
@@ -913,7 +965,7 @@
     .flipbook-band {
       width: 100%;
       background-color: var(--cyan);
-      padding: clamp(40px, 6vw, 80px) 16px;
+      padding: clamp(36px, 6vw, 80px) clamp(12px, 3vw, 20px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -924,8 +976,8 @@
       width: 100%;
       max-width: 920px;
       background: #e5dfd3;
-      border-radius: 22px;
-      padding: clamp(10px, 1.8vw, 18px);
+      border-radius: clamp(16px, 2.5vw, 22px);
+      padding: clamp(8px, 1.8vw, 18px);
       box-shadow: 0 34px 68px rgba(0, 28, 36, 0.35), -5px 0 0 #d6cfc2, 5px 0 0 #d6cfc2;
       border: 1.5px solid rgba(26, 24, 23, 0.24);
       perspective: 2200px;
@@ -937,12 +989,15 @@
       grid-template-columns: 1fr;
       background: #faf8f3;
       border-radius: 14px;
-      min-height: 460px;
+      min-height: 360px;
       overflow: hidden;
       transform-style: preserve-3d;
     }
     @media (min-width: 768px) {
-      .open-book-spread { grid-template-columns: 1fr 1fr; }
+      .open-book-spread {
+        grid-template-columns: 1fr 1fr;
+        min-height: 460px;
+      }
     }
 
     .center-spine-shadow { display: none; }
@@ -962,7 +1017,7 @@
     }
 
     .flipbook-leaf {
-      padding: clamp(24px, 3.5vw, 42px);
+      padding: clamp(18px, 3.5vw, 42px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -984,6 +1039,24 @@
       }
     }
 
+    .book-nav-row {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 14px;
+      max-width: 100%;
+    }
+
+    #bookDotsRow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
     /* =========================================================================
        6. TRUE VOLUMETRIC 3D HANDHELD PAGER MODEL ("Get in touch")
        ========================================================================= */
@@ -991,8 +1064,9 @@
       position: relative;
       width: 100%;
       min-height: 100vh;
+      min-height: 100dvh;
       background-color: var(--cyan);
-      padding: 44px 16px 0;
+      padding: clamp(32px, 5vh, 48px) 16px max(24px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1016,7 +1090,7 @@
       font-weight: 800;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding: 6px 13px;
+      padding: 7px 13px;
       border-radius: 999px;
       border: 1.5px solid rgba(26, 24, 23, 0.25);
       background: rgba(248, 245, 238, 0.9);
@@ -1049,16 +1123,23 @@
     .pager-3d-arena:active {
       cursor: grabbing;
     }
-    @media (max-width: 420px) {
+    @media (max-width: 480px) {
       .pager-3d-arena {
-        --pager-w: 298px;
-        --pager-h: 396px;
-        --pager-d: 48px;
+        --pager-w: 286px;
+        --pager-h: 392px;
+        --pager-d: 46px;
+        margin-top: 18px;
+      }
+    }
+    @media (max-width: 340px) {
+      .pager-3d-arena {
+        transform: scale(0.9);
+        transform-origin: center top;
       }
     }
 
     .pager-shadow-floor {
-      width: 240px;
+      width: min(240px, 68vw);
       height: 24px;
       border-radius: 50%;
       background: radial-gradient(ellipse at center, rgba(0, 36, 46, 0.48) 0%, transparent 72%);
@@ -1249,7 +1330,7 @@
       border: 1px solid rgba(0, 35, 45, 0.5);
     }
 
-    /* 3D-Attached USB-C Connector Plug (moves in exact 3D lockstep with console) */
+    /* 3D-Attached USB-C Connector Plug */
     .usbc-plug-3d {
       position: absolute;
       left: 50%;
@@ -1387,8 +1468,8 @@
     }
 
     .jog-wheel-3d {
-      width: 82px;
-      height: 82px;
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
       border: none;
       background: radial-gradient(circle at 35% 35%, #34302e, #131110);
@@ -1409,7 +1490,7 @@
       font-weight: 800;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding: 6px 14px;
+      padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0, 30, 38, 0.16);
@@ -1543,8 +1624,8 @@
 
     <div id="journey-sticky">
       <div class="journey-top-bar">
-        <span style="font-family:var(--font-script); font-size:24px; color:rgba(26,24,23,0.9);">#adityakumar</span>
-        <span style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.12em; color:rgba(26,24,23,0.85);">2020 → PRESENT &nbsp; Timeline</span>
+        <span style="font-family:var(--font-script); font-size:clamp(20px, 2.6vw, 24px); color:rgba(26,24,23,0.9);">#adityakumar</span>
+        <span style="font-family:var(--font-mono); font-size:clamp(10px, 1.2vw, 11px); letter-spacing:0.12em; color:rgba(26,24,23,0.85);">2020 → PRESENT &nbsp; Timeline</span>
       </div>
 
       <div class="journey-viewport-window">
@@ -1565,7 +1646,7 @@
       <div class="card-top-header">
         <div>
           <p class="card-script-kicker">games &amp; interactive worlds I built</p>
-          <div id="gamesHeaderWordmark" style="width:min(380px, 74vw);"></div>
+          <div id="gamesHeaderWordmark" style="width:min(380px, 78vw);"></div>
         </div>
         <span class="card-status-pill">1ST CLICK: OPEN COVER • 2ND CLICK: LAUNCH GAME</span>
       </div>
@@ -1596,7 +1677,7 @@
       <div class="card-top-header">
         <div>
           <p class="card-script-kicker">in heavy rotation while building</p>
-          <div id="soundtrackHeaderWordmark" style="width:min(350px, 72vw);"></div>
+          <div id="soundtrackHeaderWordmark" style="width:min(350px, 76vw);"></div>
         </div>
         <span class="card-status-pill">PICK A CD TO SPIN</span>
       </div>
@@ -1615,8 +1696,8 @@
           </div>
 
           <div style="position:absolute; top:12px; right:14px; width:34%; height:80%; pointer-events:none;">
-            <div style="position:absolute; top:8px; right:10px; width:50px; height:50px; border-radius:50%; background:linear-gradient(#57534e, #1c1917); border:2px solid #a8a29e; display:flex; align-items:center; justify-content:center;">
-              <div style="width:22px; height:22px; border-radius:50%; background:#d6d3d1;"></div>
+            <div style="position:absolute; top:8px; right:10px; width:clamp(36px, 9vw, 50px); height:clamp(36px, 9vw, 50px); border-radius:50%; background:linear-gradient(#57534e, #1c1917); border:2px solid #a8a29e; display:flex; align-items:center; justify-content:center;">
+              <div style="width:44%; height:44%; border-radius:50%; background:#d6d3d1;"></div>
             </div>
             <svg style="width:100%; height:100%; overflow:visible;" viewBox="0 0 120 220">
               <g id="s-tonearm" class="s-tonearm">
@@ -1626,36 +1707,36 @@
             </svg>
           </div>
 
-          <div style="position:absolute; bottom:14px; left:16px; display:flex; align-items:center; gap:8px;">
-            <button id="deckPowerBtn" style="background:#1a1817; color:#fff; border:none; border-radius:6px; padding:6px 12px; font-family:var(--font-mono); font-size:10px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:6px;">
+          <div style="position:absolute; bottom:12px; left:14px; display:flex; align-items:center; gap:6px;">
+            <button id="deckPowerBtn" style="background:#1a1817; color:#fff; border:none; border-radius:6px; padding:5px 10px; font-family:var(--font-mono); font-size:9.5px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:6px;">
               <span id="deckLedDot" style="width:7px; height:7px; border-radius:50%; background:#ef4444;"></span>
               <span>START / STOP</span>
             </button>
-            <span style="font-family:var(--font-mono); font-size:9px; color:#1a1817; background:rgba(255,255,255,0.42); padding:4px 7px; border-radius:4px; font-weight:700;">33 RPM</span>
+            <span style="font-family:var(--font-mono); font-size:9px; color:#1a1817; background:rgba(255,255,255,0.42); padding:4px 6px; border-radius:4px; font-weight:700;">33 RPM</span>
           </div>
 
-          <div style="position:absolute; bottom:16px; right:18px; width:18px; height:74px; border-radius:4px; background:rgba(26,24,23,0.9); display:flex; justify-content:center; padding:6px 0;">
+          <div style="position:absolute; bottom:14px; right:16px; width:16px; height:clamp(48px, 12vw, 74px); border-radius:4px; background:rgba(26,24,23,0.9); display:flex; justify-content:center; padding:6px 0;">
             <div style="width:2px; height:100%; background:#57534e; position:relative;">
               <div style="width:12px; height:7px; background:#e7e5e4; border-radius:2px; position:absolute; top:45%; left:-5px;"></div>
             </div>
           </div>
         </div>
 
-        <div style="display:flex; flex-direction:column; gap:16px;">
-          <div style="background:var(--paper-card); border-radius:20px; padding:22px; border:1px solid rgba(26,24,23,0.1);">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:14px;">
-              <div style="display:flex; align-items:center; gap:14px;">
-                <div id="nowPlayingBadge" style="width:62px; height:62px; border-radius:14px; background:var(--cyan); color:#1a1817; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:20px;">01</div>
-                <div>
-                  <span id="nowPlayingTag" style="font-family:var(--font-mono); font-size:10px; font-weight:800; color:var(--cyan-deep); letter-spacing:0.1em;">TRACK 01 • SINGLE</span>
-                  <h3 id="nowPlayingTitle" style="margin:2px 0; font-size:22px; font-weight:800;">Baller</h3>
-                  <p id="nowPlayingArtist" style="margin:0; font-size:13px; color:var(--ink-soft);">Shubh · 2022</p>
+        <div style="display:flex; flex-direction:column; gap:16px; min-width:0;">
+          <div class="now-playing-card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+              <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+                <div id="nowPlayingBadge" style="flex-shrink:0; width:56px; height:56px; border-radius:14px; background:var(--cyan); color:#1a1817; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:20px;">01</div>
+                <div style="min-width:0;">
+                  <span id="nowPlayingTag" style="font-family:var(--font-mono); font-size:10px; font-weight:800; color:var(--cyan-deep); letter-spacing:0.1em; display:block;">TRACK 01 • SINGLE</span>
+                  <h3 id="nowPlayingTitle" style="margin:2px 0; font-size:clamp(18px, 2.6vw, 22px); font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Tu Hai Kahan</h3>
+                  <p id="nowPlayingArtist" style="margin:0; font-size:12.5px; color:var(--ink-soft);">Track 01</p>
                 </div>
               </div>
-              <span id="turntableStatePill" style="font-family:var(--font-mono); font-size:10px; font-weight:700; padding:4px 10px; border-radius:999px; background:#e7e2d8;">STANDBY</span>
+              <span id="turntableStatePill" style="font-family:var(--font-mono); font-size:10px; font-weight:700; padding:4px 10px; border-radius:999px; background:#e7e2d8; white-space:nowrap;">STANDBY</span>
             </div>
 
-            <div style="margin-top:18px;">
+            <div style="margin-top:16px;">
               <div id="scrubTrackBar" style="width:100%; height:7px; border-radius:99px; background:#e7e2d8; overflow:hidden; cursor:pointer;">
                 <div id="scrubFillBar" style="width:0%; height:100%; background:var(--cyan); transition:width 0.25s linear;"></div>
               </div>
@@ -1664,15 +1745,15 @@
                 <span id="totalTimeText">2:28</span>
               </div>
               <div style="display:flex; align-items:center; justify-content:center; gap:16px; margin-top:10px;">
-                <button id="prevTrackBtn" style="border:none; background:#e7e2d8; width:38px; height:38px; border-radius:50%; cursor:pointer; font-weight:800;">◀</button>
-                <button id="playPauseTrackBtn" style="border:none; background:var(--cyan); color:#1a1817; width:48px; height:48px; border-radius:50%; cursor:pointer; font-size:16px; font-weight:900; box-shadow:0 8px 18px rgba(0,219,255,0.35);">▶</button>
-                <button id="nextTrackBtn" style="border:none; background:#e7e2d8; width:38px; height:38px; border-radius:50%; cursor:pointer; font-weight:800;">▶</button>
+                <button id="prevTrackBtn" style="border:none; background:#e7e2d8; width:40px; height:40px; border-radius:50%; cursor:pointer; font-weight:800;">◀</button>
+                <button id="playPauseTrackBtn" style="border:none; background:var(--cyan); color:#1a1817; width:50px; height:50px; border-radius:50%; cursor:pointer; font-size:16px; font-weight:900; box-shadow:0 8px 18px rgba(0,219,255,0.35);">▶</button>
+                <button id="nextTrackBtn" style="border:none; background:#e7e2d8; width:40px; height:40px; border-radius:50%; cursor:pointer; font-weight:800;">▶</button>
               </div>
             </div>
           </div>
 
-          <div style="background:rgba(248,245,238,0.9); border-radius:20px; padding:18px; border:1px solid rgba(26,24,23,0.1);">
-            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10.5px; font-weight:700; color:var(--ink-soft);">
+          <div style="background:rgba(248,245,238,0.9); border-radius:20px; padding:16px; border:1px solid rgba(26,24,23,0.1);">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px; font-family:var(--font-mono); font-size:10px; font-weight:700; color:var(--ink-soft);">
               <span>CD COLLECTION · 15 DISCS</span>
               <span>CLICK A DISC TO SPIN</span>
             </div>
@@ -1687,7 +1768,7 @@
        SECTION 5: 3D OPEN STORYBOOK ("TEN CHAPTERS. ONE CONTINUOUS STORY.")
        ========================================================================= -->
   <section id="flipbook-section" class="flipbook-band">
-    <div id="flipbookHeaderWordmark" style="width:min(760px, 92vw); margin:0 0 32px;"></div>
+    <div id="flipbookHeaderWordmark" style="width:min(760px, 92vw); margin:0 0 28px;"></div>
 
     <div class="hardcover-shell">
       <div class="open-book-spread">
@@ -1697,10 +1778,10 @@
       </div>
     </div>
 
-    <div style="margin-top:22px; display:flex; align-items:center; gap:14px;">
-      <button id="bookPrevBtn" style="border:none; background:rgba(26,24,23,0.18); color:#1a1817; font-family:var(--font-mono); font-size:11px; font-weight:700; padding:7px 14px; border-radius:999px; cursor:pointer;">← PREV</button>
-      <div id="bookDotsRow" style="display:flex; align-items:center; gap:7px;"></div>
-      <button id="bookNextBtn" style="border:none; background:rgba(26,24,23,0.18); color:#1a1817; font-family:var(--font-mono); font-size:11px; font-weight:700; padding:7px 14px; border-radius:999px; cursor:pointer;">NEXT →</button>
+    <div class="book-nav-row">
+      <button id="bookPrevBtn" style="border:none; background:rgba(26,24,23,0.18); color:#1a1817; font-family:var(--font-mono); font-size:11px; font-weight:700; padding:8px 14px; border-radius:999px; cursor:pointer;">← PREV</button>
+      <div id="bookDotsRow"></div>
+      <button id="bookNextBtn" style="border:none; background:rgba(26,24,23,0.18); color:#1a1817; font-family:var(--font-mono); font-size:11px; font-weight:700; padding:8px 14px; border-radius:999px; cursor:pointer;">NEXT →</button>
     </div>
     <div id="bookPageCounter" style="margin-top:8px; font-family:var(--font-mono); font-size:11px; letter-spacing:0.15em; color:rgba(26,24,23,0.85); font-weight:700;">
       01 / 10
@@ -1726,11 +1807,11 @@
       <path id="cableBraidPath" fill="none" stroke="rgba(255, 255, 255, 0.42)" stroke-width="2.2" stroke-dasharray="5 9" stroke-linecap="round"/>
     </svg>
 
-    <div style="text-align:center; z-index:10;">
-      <h2 style="font-family:var(--font-script); font-size:clamp(42px, 5.5vw, 66px); color:#1a1817; margin:0; font-weight:700;">
+    <div style="text-align:center; z-index:10; width:100%;">
+      <h2 style="font-family:var(--font-script); font-size:clamp(38px, 6vw, 66px); color:#1a1817; margin:0; font-weight:700;">
         Get In Touch
       </h2>
-      <p style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:rgba(26,24,23,0.78); margin:6px 0 0; font-weight:700;">
+      <p style="font-family:var(--font-mono); font-size:clamp(9.5px, 1.2vw, 11px); letter-spacing:0.14em; text-transform:uppercase; color:rgba(26,24,23,0.78); margin:6px 0 0; font-weight:700; padding:0 8px;">
         DRAG TO ORBIT 3D MODEL • PLUG IN CABLE TO BOOT
       </p>
       <div class="pager-controls-bar">
@@ -1740,7 +1821,7 @@
       </div>
     </div>
 
-    <div id="pager3dArena" class="pager-3d-arena" title="Drag to rotate the 3D pager" style="z-index:12; margin-bottom:96px;">
+    <div id="pager3dArena" class="pager-3d-arena" title="Drag to rotate the 3D pager" style="z-index:12; margin-bottom:clamp(64px, 10vh, 96px);">
       <div class="pager-box-stage">
         <div id="handheldPager3d" class="handheld-pager-3d">
           <!-- Solid Inner Core Slices (fill rounded corners cleanly) -->
@@ -1791,23 +1872,23 @@
                   <div style="display:flex; align-items:flex-start; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.14); padding-bottom:6px;">
                     <div>
                       <span id="oledViewTitle" style="font-family:var(--font-mono); font-size:8.5px; letter-spacing:0.15em; color:#00dbff; font-weight:800; display:block;">CONTACT CARD</span>
-                      <span style="font-family:var(--font-script); font-size:24px; color:#ffffff; line-height:1;">Aditya Kumar</span>
+                      <span style="font-family:var(--font-script); font-size:22px; color:#ffffff; line-height:1;">Aditya Kumar</span>
                     </div>
                     <span style="font-family:var(--font-mono); font-size:8px; padding:2px 6px; border-radius:4px; background:rgba(52,211,153,0.18); color:#6ee7b7; border:1px solid rgba(52,211,153,0.35);">ONLINE</span>
                   </div>
 
                   <div id="oledViewBody" style="display:flex; flex-direction:column; gap:6px; margin:auto 0;"></div>
 
-                  <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:8.5px; color:rgba(255,255,255,0.55);">
+                  <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:8px; color:rgba(255,255,255,0.55);">
                     <span>@aditya_6002_kumar</span>
-                    <span>◀ ▶ OR DIAL TO CYCLE</span>
+                    <span>◀ ▶ OR DIAL</span>
                   </div>
                 </div>
               </div>
             </div>
 
             <!-- Lower Hardware Controls -->
-            <div style="margin-top:12px; display:grid; grid-template-columns:1.25fr 1fr; align-items:center; gap:10px; padding:0 4px;">
+            <div style="margin-top:12px; display:grid; grid-template-columns:1.25fr 1fr; align-items:center; gap:8px; padding:0 2px;">
               <div style="display:flex; flex-direction:column; gap:12px;">
                 <div style="display:grid; grid-template-columns:repeat(6, 6px); gap:5px; opacity:0.65;">
                   <span style="width:5px; height:5px; border-radius:50%; background:#1a1817;"></span>
@@ -1824,7 +1905,7 @@
                   <span style="width:5px; height:5px; border-radius:50%; background:#1a1817;"></span>
                 </div>
 
-                <div style="display:flex; align-items:center; gap:9px;">
+                <div style="display:flex; align-items:center; gap:8px;">
                   <button id="keyPrevBtn" class="tactile-key-3d" title="Previous Card">◀</button>
                   <button id="keyNextBtn" class="tactile-key-3d" title="Next Card">▶</button>
                   <button id="keyPowerCopyBtn" class="tactile-key-3d" style="color:var(--cyan);" title="Quick Copy Email">⚡</button>
@@ -1833,7 +1914,7 @@
 
               <div style="display:flex; justify-content:center;">
                 <button id="jogWheelBtn" class="jog-wheel-3d" title="Spin Rotary Dial to Cycle Screen">
-                  <div style="width:42px; height:42px; border-radius:50%; background:#1a1817; border:1px solid rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center;">
+                  <div style="width:40px; height:40px; border-radius:50%; background:#1a1817; border:1px solid rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center;">
                     <span style="width:8px; height:8px; border-radius:50%; background:var(--cyan);"></span>
                   </div>
                 </button>
@@ -1859,7 +1940,7 @@
             </div>
 
             <div style="text-align:center; margin:8px 0;">
-              <div style="font-family:var(--font-script); font-size:100px; line-height:1; color:#ffffff; text-shadow:0 2px 6px rgba(0,0,0,0.28);">M.N.S</div>
+              <div style="font-family:var(--font-script); font-size:clamp(74px, 18vw, 100px); line-height:1; color:#ffffff; text-shadow:0 2px 6px rgba(0,0,0,0.28);">M.N.S</div>
               <div style="font-family:var(--font-mono); font-size:9px; letter-spacing:0.2em; opacity:0.75; margin-top:4px;">PORTFOLIO COMMUNICATOR</div>
             </div>
 
@@ -2319,21 +2400,21 @@
     }
 
     const tracksData = [
-       { num: '01', title: 'Tu Hai Kahan', src: 'music/01.mp3', coverSrc: 'music/01.png', dur: 148, color: '#00dbff' },
-      { num: '02', title: 'Old Town Road', src: 'music/02.mp3', coverSrc: 'music/02.png', dur: 204, color: '#e11d48' },
-      { num: '03', title: 'Jhoot', src: 'music/03.mp3', coverSrc: 'music/03.png', dur: 176, color: '#2563eb' },
-      { num: '04', title: 'Bande Hain Hum Uske', src: 'music/04.mp3', coverSrc: 'music/04.png', dur: 192, color: '#7c3aed' },
-      { num: '05', title: 'Believer', src: 'music/05.mp3', coverSrc: 'music/05.png', dur: 270, color: '#18181b' },
-      { num: '06', title: 'Janaab-e-Aali', src: 'music/06.mp3', coverSrc: 'music/06.png', dur: 164, color: '#059669' },
-      { num: '07', title: 'Woh Raat', src: 'music/07.mp3', coverSrc: 'music/07.png', dur: 215, color: '#d97706' },
-      { num: '08', title: 'Safar', src: 'music/08.mp3', coverSrc: 'music/08.png', dur: 185, color: '#0284c7' },
-      { num: '09', title: 'Aasan Nahin Yahan', src: 'music/09.mp3', coverSrc: 'music/09.png', dur: 174, color: '#dc2626' },
-      { num: '10', title: 'Tu Chahiye', src: 'music/10.mp3', coverSrc: 'music/10.png', dur: 198, color: '#4f46e5' },
-      { num: '11', title: 'Aarambh Hai Prachand', src: 'music/11.mp3', coverSrc: 'music/11.png', dur: 200, color: '#8b5cf6' },
-      { num: '12', title: 'Bye', src: 'music/12.mp3', coverSrc: 'music/12.png', dur: 355, color: '#ec4899' },
-      { num: '13', title: 'Give Me Some Sunshine', src: 'music/13.mp3', coverSrc: 'music/13.png', dur: 240, color: '#f59e0b' },
-      { num: '14', title: 'Nila Aasman', src: 'music/14.mp3', coverSrc: 'music/14.png', dur: 220, color: '#ca8a04' },
-      { num: '15', title: 'O Shera', src: 'music/15.mp3', coverSrc: 'music/15.png', dur: 190, color: '#7c2d12' }
+      { num: '01', title: 'Tu Hai Kahan', artist: 'Track 01', tag: 'TRACK 01 • SINGLE', src: 'music/01.mp3', coverSrc: 'music/01.png', dur: 148, color: '#00dbff' },
+      { num: '02', title: 'Old Town Road', artist: 'Track 02', tag: 'TRACK 02 • SINGLE', src: 'music/02.mp3', coverSrc: 'music/02.png', dur: 204, color: '#e11d48' },
+      { num: '03', title: 'Jhoot', artist: 'Track 03', tag: 'TRACK 03 • SINGLE', src: 'music/03.mp3', coverSrc: 'music/03.png', dur: 176, color: '#2563eb' },
+      { num: '04', title: 'Bande Hain Hum Uske', artist: 'Track 04', tag: 'TRACK 04 • SINGLE', src: 'music/04.mp3', coverSrc: 'music/04.png', dur: 192, color: '#7c3aed' },
+      { num: '05', title: 'Believer', artist: 'Track 05', tag: 'TRACK 05 • SINGLE', src: 'music/05.mp3', coverSrc: 'music/05.png', dur: 270, color: '#18181b' },
+      { num: '06', title: 'Janaab-e-Aali', artist: 'Track 06', tag: 'TRACK 06 • SINGLE', src: 'music/06.mp3', coverSrc: 'music/06.png', dur: 164, color: '#059669' },
+      { num: '07', title: 'Woh Raat', artist: 'Track 07', tag: 'TRACK 07 • SINGLE', src: 'music/07.mp3', coverSrc: 'music/07.png', dur: 215, color: '#d97706' },
+      { num: '08', title: 'Safar', artist: 'Track 08', tag: 'TRACK 08 • SINGLE', src: 'music/08.mp3', coverSrc: 'music/08.png', dur: 185, color: '#0284c7' },
+      { num: '09', title: 'Aasan Nahin Yahan', artist: 'Track 09', tag: 'TRACK 09 • SINGLE', src: 'music/09.mp3', coverSrc: 'music/09.png', dur: 174, color: '#dc2626' },
+      { num: '10', title: 'Tu Chahiye', artist: 'Track 10', tag: 'TRACK 10 • SINGLE', src: 'music/10.mp3', coverSrc: 'music/10.png', dur: 198, color: '#4f46e5' },
+      { num: '11', title: 'Aarambh Hai Prachand', artist: 'Track 11', tag: 'TRACK 11 • SINGLE', src: 'music/11.mp3', coverSrc: 'music/11.png', dur: 200, color: '#8b5cf6' },
+      { num: '12', title: 'Bye', artist: 'Track 12', tag: 'TRACK 12 • SINGLE', src: 'music/12.mp3', coverSrc: 'music/12.png', dur: 355, color: '#ec4899' },
+      { num: '13', title: 'Give Me Some Sunshine', artist: 'Track 13', tag: 'TRACK 13 • SINGLE', src: 'music/13.mp3', coverSrc: 'music/13.png', dur: 240, color: '#f59e0b' },
+      { num: '14', title: 'Nila Aasman', artist: 'Track 14', tag: 'TRACK 14 • SINGLE', src: 'music/14.mp3', coverSrc: 'music/14.png', dur: 220, color: '#ca8a04' },
+      { num: '15', title: 'O Shera', artist: 'Track 15', tag: 'TRACK 15 • SINGLE', src: 'music/15.mp3', coverSrc: 'music/15.png', dur: 190, color: '#7c2d12' }
     ];
 
     const audioPlayer = new Audio();
@@ -2474,7 +2555,7 @@
             ${safeCover ? `<img src="${safeCover}" alt="${escapeAttr(t.title)} cover" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';" />` : ''}
             <div style="position:relative; z-index:2; width:12px; height:12px; border-radius:50%; background:#f5f2eb; border:1px solid rgba(0,0,0,0.3);"></div>
           </div>
-          <span style="font-family:var(--font-mono); font-size:9px; font-weight:800; color:var(--ink); max-width:64px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${t.title}</span>
+          <span style="font-family:var(--font-mono); font-size:9px; font-weight:800; color:var(--ink); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${t.title}</span>
         `;
         cd.addEventListener('click', () => {
           activeTrackIdx = idx;
@@ -2567,14 +2648,14 @@
             <span>ADITYA KUMAR</span>
             <span>${ch.badge}</span>
           </div>
-          <div style="border:1.5px solid rgba(26,24,23,0.16); border-radius:16px; padding:26px 20px; text-align:center; background:#f4f0e6; margin:auto 0;">
+          <div style="border:1.5px solid rgba(26,24,23,0.16); border-radius:16px; padding:22px 18px; text-align:center; background:#f4f0e6; margin:16px 0;">
             <span style="font-family:var(--font-script); font-size:28px; color:var(--cyan-deep); display:block;">#${ch.num}</span>
             <strong style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.16em; color:var(--ink);">${ch.badge}</strong>
           </div>
           <div>
-            <h3 style="margin:0 0 8px; font-size:22px; font-weight:800;">${ch.title}</h3>
-            <p style="margin:0 0 14px; font-size:13.5px; line-height:1.6; color:var(--ink-soft);">${ch.body}</p>
-            <div style="padding-top:10px; border-top:1px solid rgba(26,24,23,0.1); display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9.5px; color:var(--ink-soft);">
+            <h3 style="margin:0 0 8px; font-size:clamp(19px, 2.4vw, 22px); font-weight:800;">${ch.title}</h3>
+            <p style="margin:0 0 14px; font-size:clamp(12.5px, 1.4vw, 13.5px); line-height:1.6; color:var(--ink-soft);">${ch.body}</p>
+            <div style="padding-top:10px; border-top:1px solid rgba(26,24,23,0.1); display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px; font-family:var(--font-mono); font-size:9.5px; color:var(--ink-soft);">
               <span>${ch.tag}</span>
               <span>← CLICK LEFT PAGE</span>
             </div>
@@ -2584,7 +2665,7 @@
 
       if (bookLeafRight) {
         bookLeafRight.innerHTML = `
-          <div style="flex:1; min-height:360px; border-radius:16px; background:linear-gradient(145deg, #24201e, #141210); color:#f1ede4; padding:24px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden;">
+          <div style="flex:1; min-height:280px; border-radius:16px; background:linear-gradient(145deg, #24201e, #141210); color:#f1ede4; padding:20px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden;">
             ${safeCover ? `<img src="${safeCover}" alt="${escapeAttr(ch.title)}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;" onerror="this.style.display='none';" />` : ''}
             <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.08) 45%, rgba(0,0,0,0.78) 100%); z-index:1; pointer-events:none;"></div>
             <div style="position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center;">
@@ -2592,9 +2673,9 @@
               <span style="font-family:var(--font-mono); font-size:10px; opacity:0.85;">2026</span>
             </div>
             <div style="position:relative; z-index:2; margin-top:auto; padding-bottom:10px; text-align:left;">
-              <div style="font-family:var(--font-script); font-size:28px; color:#ffffff; text-shadow:0 2px 8px rgba(0,0,0,0.65);">${ch.title}</div>
+              <div style="font-family:var(--font-script); font-size:clamp(24px, 3vw, 28px); color:#ffffff; text-shadow:0 2px 8px rgba(0,0,0,0.65);">${ch.title}</div>
             </div>
-            <div style="position:relative; z-index:2; display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9.5px; opacity:0.85;">
+            <div style="position:relative; z-index:2; display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px; font-family:var(--font-mono); font-size:9.5px; opacity:0.85;">
               <span>A WORK IN PROGRESS</span>
               <span>CLICK RIGHT PAGE →</span>
             </div>
@@ -2605,7 +2686,7 @@
       if (bookPageCounter) bookPageCounter.textContent = `${ch.num} / 10`;
       if (bookDotsRow) {
         bookDotsRow.innerHTML = chaptersData.map((_, i) => `
-          <button data-ch="${i}" style="width:${i === activeChapterIdx ? '20px' : '7px'}; height:7px; border-radius:99px; border:none; background:${i === activeChapterIdx ? '#1a1817' : 'rgba(26,24,23,0.35)'}; cursor:pointer; transition:all 0.25s ease;"></button>
+          <button data-ch="${i}" aria-label="Chapter ${i + 1}" style="width:${i === activeChapterIdx ? '20px' : '7px'}; height:7px; border-radius:99px; border:none; background:${i === activeChapterIdx ? '#1a1817' : 'rgba(26,24,23,0.35)'}; cursor:pointer; transition:all 0.25s ease;"></button>
         `).join('');
         bookDotsRow.querySelectorAll('button').forEach((btn) => {
           btn.addEventListener('click', () => turnBookTo(Number(btn.dataset.ch)));
@@ -2695,7 +2776,6 @@
         }
         lastAnchorX = startX;
 
-        // Damped spring integration for realistic braided cord flex
         const springK = 0.11;
         const damping = 0.82;
         cableImpulseVel += (-cableImpulse * springK);
@@ -2726,6 +2806,10 @@
     }
     window.requestAnimationFrame(updateDynamicCableFrame);
 
+    window.addEventListener('resize', () => {
+      lastAnchorX = null;
+    });
+
     function applyPagerTransform(smooth = false) {
       if (!handheldPager3d) return;
       handheldPager3d.style.transition = smooth ? 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)' : 'transform 0.08s ease-out';
@@ -2743,7 +2827,7 @@
 
     if (pager3dArena && handheldPager3d) {
       const startDrag = (clientX, clientY, target) => {
-        if (target && target.closest('button, a, #copyEmailRow, #copyPhoneRow, #usbPlug3d')) return;
+        if (target && target.closest('button, a, #copyEmailRow, #usbPlug3d')) return;
         isDraggingPager = true;
         dragStartX = clientX;
         dragStartY = clientY;
@@ -2807,31 +2891,30 @@
       if (pagerScreenMode === 0) {
         titleEl.textContent = 'DIRECT CONTACT CARD';
         bodyEl.innerHTML = `
-          <div id="copyEmailRow" style="background:rgba(0,219,255,0.16); border:1px solid rgba(0,219,255,0.45); border-radius:8px; padding:6px 9px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
-            <div>
+          <div id="copyEmailRow" style="background:rgba(0,219,255,0.16); border:1px solid rgba(0,219,255,0.45); border-radius:8px; padding:6px 9px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <div style="min-width:0;">
               <span style="font-family:var(--font-mono); font-size:7.5px; color:#66eaff; display:block;">EMAIL (TAP TO COPY)</span>
-              <strong style="font-family:var(--font-mono); font-size:10px; color:#fff;">adityakr2505@gmail.com.com</strong>
+              <strong style="font-family:var(--font-mono); font-size:9.5px; color:#fff; word-break:break-all;">adityakr2505@gmail.com</strong>
             </div>
-            <span style="font-size:11px;">⧉</span>
+            <span style="font-size:11px; flex-shrink:0;">⧉</span>
           </div>
-         </div>
         `;
-        document.getElementById('copyEmailRow').addEventListener('click', () => copyTextFallback('adityakr2505@gmail.com.com', 'Copied email: adityakr2505@gmail.com.com'));
-        document.getElementById('copyPhoneRow').addEventListener('click', () => copyTextFallback('7828582367', 'Copied phone: 7828582367'));
+        const emailRow = document.getElementById('copyEmailRow');
+        if (emailRow) emailRow.addEventListener('click', () => copyTextFallback('adityakr2505@gmail.com', 'Copied email: adityakr2505@gmail.com'));
       } else if (pagerScreenMode === 1) {
         titleEl.textContent = 'SOCIAL & CODE PROFILES';
         bodyEl.innerHTML = `
-          <a href="https://www.instagram.com/aditya_6002_kumar?avpt=ejVtYzcwcjJoZ2cw" target="_blank" rel="noopener" style="text-decoration:none; background:rgba(255,255,255,0.08); border-radius:7px; padding:6px 9px; display:flex; justify-content:space-between; color:#fff; font-family:var(--font-mono); font-size:10px;">
+          <a href="https://www.instagram.com/aditya_6002_kumar?avpt=ejVtYzcwcjJoZ2cw" target="_blank" rel="noopener" style="text-decoration:none; background:rgba(255,255,255,0.08); border-radius:7px; padding:6px 9px; display:flex; justify-content:space-between; color:#fff; font-family:var(--font-mono); font-size:9.5px;">
             <span>INSTAGRAM · @aditya_6002_kumar</span><span>↗</span>
           </a>
-          <a href="https://github.com/MirageHBA" target="_blank" rel="noopener" style="text-decoration:none; background:rgba(255,255,255,0.08); border-radius:7px; padding:6px 9px; display:flex; justify-content:space-between; color:#fff; font-family:var(--font-mono); font-size:10px;">
+          <a href="https://github.com/MirageHBA" target="_blank" rel="noopener" style="text-decoration:none; background:rgba(255,255,255,0.08); border-radius:7px; padding:6px 9px; display:flex; justify-content:space-between; color:#fff; font-family:var(--font-mono); font-size:9.5px;">
             <span>GITHUB · MirageHBA</span><span>↗</span>
           </a>
         `;
       } else {
         titleEl.textContent = 'AVAILABILITY & LOCATION';
         bodyEl.innerHTML = `
-          <div style="background:rgba(52,211,153,0.12); border:1px solid rgba(52,211,153,0.35); border-radius:8px; padding:8px 10px; font-family:var(--font-mono); font-size:10px; line-height:1.45;">
+          <div style="background:rgba(52,211,153,0.12); border:1px solid rgba(52,211,153,0.35); border-radius:8px; padding:8px 10px; font-family:var(--font-mono); font-size:9.5px; line-height:1.45;">
             <strong style="color:#6ee7b7; display:block; margin-bottom:2px;">● OPEN FOR FREELANCE &amp; COLLABS</strong>
             <span style="color:rgba(255,255,255,0.85);">Product Engineering, UI/UX Systems &amp; AI Prototypes · India (IST)</span>
           </div>
@@ -2904,7 +2987,7 @@
     if (jogWheelBtn) jogWheelBtn.addEventListener('click', () => cyclePagerMode(1));
     if (keyPowerCopyBtn) {
       keyPowerCopyBtn.addEventListener('click', () => {
-        copyTextFallback('adityakr2505@gmail.com.com', 'Copied email: adityakr2505@gmail.com.com');
+        copyTextFallback('adityakr2505@gmail.com', 'Copied email: adityakr2505@gmail.com');
         triggerCableImpulse(16);
         playClickTone(760, 0.05);
       });
